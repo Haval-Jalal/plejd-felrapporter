@@ -40,7 +40,10 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/04-teknisk-plan.md](docs/04-teknisk-plan.md) | Stack, arkitektur, datamodell, nyckeltal, drift |
 | [docs/05-skisser-prototyp.md](docs/05-skisser-prototyp.md) | Skisser och länk till klickbar prototyp |
 
-Dessutom ingår ett **GitHub Project** (board med issues) för Del A:s projektplanering.
+## Länkar
+
+- **GitHub Project (Kanban):** https://github.com/users/Haval-Jalal/projects/8
+- **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
 
 ## Planerad teknik (Del B)
 
