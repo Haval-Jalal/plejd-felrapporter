@@ -1,0 +1,17 @@
+# .NET / build (Del B)
+bin/
+obj/
+*.user
+appsettings.*.local.json
+
+# Secrets – ska aldrig i repot
+*.env
+secrets.json
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
