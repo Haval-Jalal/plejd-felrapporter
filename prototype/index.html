@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Plejd Felrapportering</title>
+<meta name="claude:search" content="Klickbar prototyp för ett felrapporteringssystem i ett skolprojekt (fiktivt Plejd-case). Elektriker rapporterar fel på installationer, support hanterar ärenden och sätter utfall, kvalitet ser statistik över sparade återbesök och återkommande produkter. En wireframe-liknande demo där man byter roll och klickar mellan skärmar: inloggning, rapportlista, formulär, supportkö och statistik.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: stående app med sticky topp, demo-rollväxlare och ett innehållskort per skärm */
+  --bg:#eef1ef; --surface:#ffffff; --surface-2:#f6f8f7; --border:#d7dcd8;
+  --text:#1a211e; --muted:#59635d; --accent:#0f766e; --accent-ink:#ffffff;
+  --ok:#157f4a; --warn:#b45309; --crit:#b42318; --info:#1d4ed8; --wait:#6d28d9;
+  --chip-bg:#eef2f0;
+  --font-display:"Libre Franklin",system-ui,sans-serif;
+  --font-body:"Public Sans",system-ui,sans-serif;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,20,.06),0 8px 24px rgba(16,24,20,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1512; --surface:#161d19; --surface-2:#1c2520; --border:#2a332d;
+  --text:#e6ece8; --muted:#99a39d; --accent:#2dd4bf; --accent-ink:#062220;
+  --ok:#34d399; --warn:#fbbf24; --crit:#f87171; --info:#60a5fa; --wait:#a78bfa;
+  --chip-bg:#20292440; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1512; --surface:#161d19; --surface-2:#1c2520; --border:#2a332d;
+  --text:#e6ece8; --muted:#99a39d; --accent:#2dd4bf; --accent-ink:#062220;
+  --ok:#34d399; --warn:#fbbf24; --crit:#f87171; --info:#60a5fa; --wait:#a78bfa;
+  --chip-bg:#20292440; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.2}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+.top-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-weight:700;font-family:var(--font-display)}
+.brand b{font-family:var(--font-display);font-weight:700;font-size:16px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:3px 8px}
+.demo-nav{max-width:960px;margin:0 auto;padding:0 16px 12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.demo-nav .lab{font-size:12px;color:var(--muted);margin-right:4px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font-weight:600;font-size:13px}
+.seg button[aria-current="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+
+/* main */
+main{max-width:960px;margin:0 auto;padding:18px 16px 64px}
+.screen{display:none;animation:fade .18s ease both}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:18px}
+.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:600}
+h2{font-size:20px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);
+  padding:9px 14px;border-radius:9px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sub{border-color:var(--border);background:var(--surface-2);color:var(--text)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* list */
+.list{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;
+  background:var(--surface);padding:12px 14px;text-align:left;border:0;width:100%}
+.item:hover{background:var(--surface-2)}
+.item .id{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;font-size:13px}
+.item .main b{font-weight:600}
+.item .meta{color:var(--muted);font-size:12.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .age{color:var(--muted);font-size:12.5px;white-space:nowrap}
+
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--chip-bg);color:var(--muted);white-space:nowrap}
+.pill.ny{color:var(--info)} .pill.hanteras{color:var(--warn)} .pill.wait{color:var(--wait)} .pill.klar{color:var(--ok)}
+.chip-crit{font-size:11.5px;font-weight:600;color:var(--crit);border:1px solid color-mix(in srgb,var(--crit) 40%,transparent);border-radius:999px;padding:2px 8px}
+
+/* forms */
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;font-size:13px;margin-bottom:6px}
+input[type=text],input[type=email],input[type=password],select,textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--text);background:var(--surface-2);
+  border:1px solid var(--border);border-radius:9px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+.check{display:flex;align-items:center;gap:9px;font-size:14px}
+.prodrow{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.prodrow select{flex:1;min-width:120px}
+.prodrow input{width:120px}
+
+/* detail */
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;font-size:14px;margin:12px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+.thread{border-top:1px solid var(--border);margin-top:14px;padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.msg{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:14px;max-width:85%}
+.msg .who{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.msg.me{align-self:flex-end;background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+
+/* login */
+.login-wrap{max-width:380px;margin:4vh auto 0}
+.login-wrap .card{padding:26px}
+.login-wrap .logo{width:40px;height:40px;margin-bottom:6px}
+
+/* stats */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.tile{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.tile .n{font-size:30px;font-weight:700;font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.tile .t{font-size:13px;color:var(--muted)}
+.tile .d{font-size:12px;color:var(--muted);margin-top:4px}
+.bar{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.bar .track{background:var(--surface-2);border-radius:6px;height:16px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:6px}
+.bar .v{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.back{background:none;border:0;color:var(--accent);font-weight:600;padding:0;margin-bottom:12px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+  background:var(--text);color:var(--surface);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){.kv{grid-template-columns:1fr}.item{grid-template-columns:auto 1fr}.item .age{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><div class="logo">P</div><b>Plejd Felrapportering</b></div>
+    <span class="badge">Prototyp · fiktivt skolcase</span>
+  </div>
+  <div class="demo-nav">
+    <span class="lab">Demo – byt roll:</span>
+    <div class="seg" role="tablist">
+      <button role="tab" data-go="login" aria-current="true">Inloggning</button>
+      <button role="tab" data-go="el-list">Elektriker</button>
+      <button role="tab" data-go="sup-queue">Support</button>
+      <button role="tab" data-go="qual">Kvalitet</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section class="screen active" data-screen="login">
+    <div class="login-wrap">
+      <div class="card">
+        <div class="logo">P</div>
+        <h2>Logga in</h2>
+        <p class="sub">Felrapportering för installatörer</p>
+        <form onsubmit="event.preventDefault();go('el-list')" style="margin-top:16px">
+          <div class="field"><label for="e">E-post</label><input id="e" type="email" value="anna@elbolaget.se"></div>
+          <div class="field"><label for="p">Lösenord</label><input id="p" type="password" value="************"></div>
+          <button class="btn" style="width:100%" type="submit">Logga in</button>
+          <p class="note">Fel e-post eller lösenord ger samma felmeddelande (401) — avslöjar inte vilket som var fel.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELEKTRIKER: LISTA -->
+  <section class="screen" data-screen="el-list">
+    <div class="row-head">
+      <div><div class="eyebrow">Elektriker · Elbolaget AB</div><h2>Rapporter</h2><div class="sub">Hela företagets rapporter</div></div>
+      <div class="btn-row">
+        <button class="btn sub" data-go="el-inst">+ Ny installation</button>
+        <button class="btn" data-go="el-report">+ Ny rapport</button>
+      </div>
+    </div>
+    <div class="list">
+      <button class="item" data-go="el-detail"><span class="id">#1042</span><span class="main"><b>Villa Ekbacken</b><div class="meta">DIM-02 <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
+      <button class="item" data-go="el-detail"><span class="id">#1039</span><span class="main"><b>BRF Sjövik</b><div class="meta">RELE-01</div></span><span class="pill hanteras">Hanteras</span></button>
+      <button class="item" data-go="el-detail"><span class="id">#1030</span><span class="main"><b>Villa Ek</b><div class="meta">DIM-02</div></span><span class="pill wait">Väntar på dig</span></button>
+      <button class="item" data-go="el-detail"><span class="id">#1021</span><span class="main"><b>Kontor Nord</b><div class="meta">MOT-01</div></span><span class="pill klar">Avslutad</span></button>
+    </div>
+  </section>
+
+  <!-- ELEKTRIKER: NY INSTALLATION -->
+  <section class="screen" data-screen="el-inst">
+    <button class="back" data-go="el-list">← Rapporter</button>
+    <div class="card pad" style="max-width:520px">
+      <h2>Ny installation</h2>
+      <form onsubmit="event.preventDefault();toast('Installation sparad · ref REF-8842');go('el-list')" style="margin-top:14px">
+        <div class="field"><label for="al">Alias</label><input id="al" type="text" value="Villa Ekbacken"></div>
+        <div class="field"><label for="bt">Byggnadstyp</label>
+          <select id="bt"><option>Villa</option><option>Flerbostadshus</option><option>Kontor</option><option>Lokal</option></select></div>
+        <div class="field"><label for="yt">Ungefärlig yta (m²)</label><input id="yt" type="text" value="140"></div>
+        <div class="field">
+          <label>Produkter</label>
+          <div class="prodrow"><select><option>DIM-02</option><option>RELE-01</option><option>MOT-01</option><option>PWR-01</option></select><input type="text" value="fw 1.4.2" aria-label="Firmware"></div>
+          <div class="prodrow"><select><option>RELE-01</option><option>DIM-02</option><option>MOT-01</option><option>PWR-01</option></select><input type="text" value="fw 2.0.0" aria-label="Firmware"></div>
+          <button type="button" class="btn ghost" onclick="toast('Rad tillagd (demo)')">+ Lägg till produkt</button>
+        </div>
+        <p class="note">Referensnummer skapas automatiskt av systemet när du sparar.</p>
+        <div class="btn-row" style="margin-top:12px"><button type="button" class="btn sub" data-go="el-list">Avbryt</button><button class="btn" type="submit">Spara</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ELEKTRIKER: NY RAPPORT -->
+  <section class="screen" data-screen="el-report">
+    <button class="back" data-go="el-list">← Rapporter</button>
+    <div class="card pad" style="max-width:520px">
+      <h2>Ny felrapport</h2>
+      <form onsubmit="event.preventDefault();toast('Rapport skapad · status Ny');go('el-list')" style="margin-top:14px">
+        <div class="field"><label for="inst">Installation</label>
+          <select id="inst"><option>Villa Ekbacken (REF-8842)</option><option>BRF Sjövik (REF-8801)</option><option>Kontor Nord (REF-8750)</option></select></div>
+        <div class="field"><label>Berörda produkter</label>
+          <label class="check" style="margin-bottom:6px"><input type="checkbox" checked> DIM-02 (fw 1.4.2)</label>
+          <label class="check"><input type="checkbox"> RELE-01 (fw 2.0.0)</label></div>
+        <div class="field"><label for="desc">Felbeskrivning</label><textarea id="desc">Dimmern slår ifrån efter någon minut och måste återställas manuellt.</textarea></div>
+        <div class="field"><label class="check"><input type="checkbox" checked> Slutkund påverkad</label></div>
+        <div class="btn-row"><button type="button" class="btn sub" data-go="el-list">Avbryt</button><button class="btn" type="submit">Skicka</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ELEKTRIKER: RAPPORTDETALJ -->
+  <section class="screen" data-screen="el-detail">
+    <button class="back" data-go="el-list">← Rapporter</button>
+    <div class="card pad">
+      <div class="row-head"><h2>Rapport #1030 · Villa Ek</h2><span class="pill klar">Avslutad</span></div>
+      <dl class="kv">
+        <dt>Produkt</dt><dd>DIM-02 (fw 1.4.2)</dd>
+        <dt>Slutkund påverkad</dt><dd>Ja</dd>
+        <dt>Utfall</dt><dd>Löst på distans</dd>
+      </dl>
+      <div class="thread">
+        <div class="msg"><div class="who">Support</div>Testa att uppdatera firmware till 1.4.3 och starta om modulen.</div>
+        <div class="msg me"><div class="who">Du</div>Klart, fungerar nu. Tack!</div>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn sub" onclick="toast('Markerat: återbesök behövdes ändå — räknas ej som sparat')">Jag behövde ändå åka ut</button>
+        <p class="note">Visas bara inom 7 dagar efter "Löst på distans". 3 dagar kvar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT: KÖ -->
+  <section class="screen" data-screen="sup-queue">
+    <div class="row-head"><div><div class="eyebrow">Support</div><h2>Öppna ärenden</h2><div class="sub">Äldsta öppna först · alla företag</div></div></div>
+    <div class="list">
+      <button class="item" data-go="sup-detail"><span class="id">#1030</span><span class="main"><b>Elbolaget AB</b><div class="meta">DIM-02 · 8 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill wait">Väntar</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1041</span><span class="main"><b>El &amp; VVS</b><div class="meta">RELE-01 · 6 dgr</div></span><span class="pill hanteras">Hanteras</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1050</span><span class="main"><b>Elbolaget AB</b><div class="meta">MOT-01 · 5 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1058</span><span class="main"><b>Kraftkonsult</b><div class="meta">DIM-02 · 2 dgr</div></span><span class="pill ny">Ny</span></button>
+    </div>
+  </section>
+
+  <!-- SUPPORT: ÄRENDEDETALJ -->
+  <section class="screen" data-screen="sup-detail">
+    <button class="back" data-go="sup-queue">← Öppna ärenden</button>
+    <div class="card pad">
+      <div class="row-head"><h2>Rapport #1050 · Villa Nord</h2><span class="pill ny">Ny</span></div>
+      <dl class="kv">
+        <dt>Företag</dt><dd>Elbolaget AB</dd>
+        <dt>Produkt</dt><dd>MOT-01 (fw 1.1.0)</dd>
+        <dt>Slutkund påverkad</dt><dd>Ja</dd>
+        <dt>Beskrivning</dt><dd>Motorn för solskyddet svarar inte på kommandon.</dd>
+      </dl>
+      <div class="field"><label for="st">Status</label>
+        <select id="st" onchange="toast('Status: '+this.value)"><option>Ny</option><option>Hanteras</option><option>Väntar på elektriker</option></select></div>
+      <div class="field"><label for="m">Meddelande till elektriker</label>
+        <div class="prodrow"><input id="m" type="text" placeholder="Vilken firmware sitter på motorn?" style="flex:1;width:auto"><button class="btn" type="button" onclick="toast('Meddelande skickat')">Skicka</button></div></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px">
+        <label style="font-weight:600;font-size:13px;display:block;margin-bottom:8px">Avsluta ärende – utfall</label>
+        <div class="btn-row">
+          <button class="btn" onclick="toast('Avslutad · Löst på distans (undvikt återbesök)')">Löst på distans</button>
+          <button class="btn sub" onclick="toast('Avslutad · Återbesök krävdes')">Återbesök krävdes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KVALITET: STATISTIK -->
+  <section class="screen" data-screen="qual">
+    <div class="row-head"><div><div class="eyebrow">Kvalitet · alla företag</div><h2>Statistik</h2></div>
+      <select aria-label="Period" onchange="toast('Period: '+this.value)"><option>Senaste 90 dagar</option><option>Senaste 30 dagar</option><option>I år</option></select></div>
+    <div class="tiles">
+      <div class="tile"><div class="n">42</div><div class="t">Sparade återbesök</div><div class="d">47 lösta på distans − 5 åkte ändå ut</div></div>
+      <div class="tile"><div class="n">57</div><div class="t">Rapporter totalt</div><div class="d">12 öppna · 45 avslutade</div></div>
+      <div class="tile"><div class="n">4,3<span style="font-size:15px"> dgr</span></div><div class="t">Snitt till avslut</div></div>
+    </div>
+    <div class="card pad">
+      <h3 style="font-size:15px;margin-bottom:4px">Återkommande produkter</h3>
+      <p class="sub" style="margin-bottom:12px">Antal felrapporter per produkt</p>
+      <div class="bar"><span>DIM-02</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">28</span></div>
+      <div class="bar"><span>RELE-01</span><span class="track"><span class="fill" style="width:57%"></span></span><span class="v">16</span></div>
+      <div class="bar"><span>MOT-01</span><span class="track"><span class="fill" style="width:32%"></span></span><span class="v">9</span></div>
+      <div class="bar"><span>PWR-01</span><span class="track"><span class="fill" style="width:14%"></span></span><span class="v">4</span></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var roleOf={ "login":"login","el-list":"el-list","el-inst":"el-list","el-report":"el-list","el-detail":"el-list",
+  "sup-queue":"sup-queue","sup-detail":"sup-queue","qual":"qual" };
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.dataset.screen===id);});
+  var r=roleOf[id]||id;
+  document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===r?'true':'false');});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+var tTimer;
+function toast(msg){
+  var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(tTimer);tTimer=setTimeout(function(){t.classList.remove('show');},2600);
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-go]');if(el){go(el.dataset.go);}
+});
+</script>
+</body>
+</html>

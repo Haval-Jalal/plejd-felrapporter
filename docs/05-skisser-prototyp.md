@@ -3,8 +3,11 @@
 Wireframes (skisser) per roll för de centrala vyerna. Varje skiss anger vilka
 [user stories](02-user-stories.md) den täcker.
 
-> **Klickbar prototyp:** _Kvarstår som eget steg._ Skisserna nedan är underlaget. Den klickbara
-> prototypen byggs därefter (HTML eller Figma) och länkas här.
+> **Klickbar prototyp:** ✅ klar. Interaktiv HTML-prototyp som bygger på skisserna nedan.
+> - **Live (klickbar):** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY
+> - **Källkod i repot:** [`prototype/index.html`](../prototype/index.html)
+>
+> Byt roll högst upp (Inloggning · Elektriker · Support · Kvalitet) och klicka mellan skärmarna.
 
 ---
 
@@ -163,6 +166,8 @@ Kvalitet ser alla företag.
 
 ---
 
-## Nästa steg
+## Klickbar prototyp
 
-Bygg den **klickbara prototypen** utifrån skisserna ovan (HTML-prototyp eller Figma) och länka den här.
+Den klickbara prototypen är byggd från skisserna ovan:
+- **Live:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY
+- **Källkod:** [`prototype/index.html`](../prototype/index.html)
