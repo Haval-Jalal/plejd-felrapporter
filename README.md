@@ -33,12 +33,12 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 
 | Dokument | Innehåll |
 |----------|----------|
-| [docs/00-kundfragor.md](docs/00-kundfragor.md) | De 10 frågorna + kundens svar |
-| [docs/01-use-cases.md](docs/01-use-cases.md) | Use cases för de centrala flödena |
-| [docs/02-user-stories.md](docs/02-user-stories.md) | User stories per roll med acceptanskriterier |
-| [docs/03-missbruksberattelser.md](docs/03-missbruksberattelser.md) | Missbruksberättelser (hot & motåtgärder) |
-| [docs/04-teknisk-plan.md](docs/04-teknisk-plan.md) | Stack, arkitektur, datamodell, nyckeltal, drift |
-| [docs/05-skisser-prototyp.md](docs/05-skisser-prototyp.md) | Skisser och länk till klickbar prototyp |
+| [docs/01-kundfragor.md](docs/01-kundfragor.md) | De 10 frågorna + kundens svar |
+| [docs/02-use-cases.md](docs/02-use-cases.md) | Use cases för de centrala flödena |
+| [docs/03-user-stories.md](docs/03-user-stories.md) | User stories per roll med acceptanskriterier |
+| [docs/04-missbruksberattelser.md](docs/04-missbruksberattelser.md) | Missbruksberättelser (hot & motåtgärder) |
+| [docs/05-teknisk-plan.md](docs/05-teknisk-plan.md) | Stack, arkitektur, datamodell, nyckeltal, drift |
+| [docs/06-skisser-prototyp.md](docs/06-skisser-prototyp.md) | Skisser och länk till klickbar prototyp |
 
 ## Länkar
 

@@ -1,6 +1,6 @@
 # User stories
 
-Härledda ur [use casen](01-use-cases.md) och kundens svar ([00-kundfragor.md](00-kundfragor.md)).
+Härledda ur [use casen](02-use-cases.md) och kundens svar ([01-kundfragor.md](01-kundfragor.md)).
 Format: _Som &lt;roll&gt; vill jag &lt;mål&gt; så att &lt;nytta&gt;_, med acceptanskriterier i Given/When/Then.
 
 **Prioritet** (enligt kundens svar på fråga 10 och 8):
