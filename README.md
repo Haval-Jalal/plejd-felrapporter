@@ -44,7 +44,7 @@ Se även [AI-logg.md](AI-logg.md) – hur AI-verktyg använts i arbetet.
 
 ## Länkar
 
-- **GitHub Project (Kanban):** https://github.com/users/Haval-Jalal/projects/8
+- **GitHub Project (Kanban):** https://github.com/users/Haval-Jalal/projects/8 (export i [`board/board.md`](board/board.md))
 - **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
 
 ## Planerad teknik (Del B)
