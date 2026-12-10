@@ -40,6 +40,8 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/05-teknisk-plan.md](docs/05-teknisk-plan.md) | Stack, arkitektur, datamodell, nyckeltal, drift |
 | [docs/06-skisser-prototyp.md](docs/06-skisser-prototyp.md) | Skisser och länk till klickbar prototyp |
 
+Se även [AI-logg.md](AI-logg.md) – hur AI-verktyg använts i arbetet.
+
 ## Länkar
 
 - **GitHub Project (Kanban):** https://github.com/users/Haval-Jalal/projects/8
