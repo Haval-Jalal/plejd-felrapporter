@@ -1,7 +1,7 @@
 # Skisser och klickbar prototyp
 
 Wireframes (skisser) per roll för de centrala vyerna. Varje skiss anger vilka
-[user stories](02-user-stories.md) den täcker.
+[user stories](03-user-stories.md) den täcker.
 
 > **Klickbar prototyp:** ✅ klar. Interaktiv HTML-prototyp som bygger på skisserna nedan.
 > - **Live (klickbar):** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY

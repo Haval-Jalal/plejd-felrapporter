@@ -1,7 +1,7 @@
 # Teknisk plan
 
-Hur lösningen är tänkt att byggas i Del B. Bygger på [use casen](01-use-cases.md),
-[user stories](02-user-stories.md) och [kundens svar](00-kundfragor.md).
+Hur lösningen är tänkt att byggas i Del B. Bygger på [use casen](02-use-cases.md),
+[user stories](03-user-stories.md) och [kundens svar](01-kundfragor.md).
 
 ## 1. Översikt
 
