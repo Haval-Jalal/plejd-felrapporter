@@ -22,6 +22,7 @@ public class GlobalExceptionHandler : IExceptionHandler
     {
         var (status, title) = ex switch
         {
+            ValideringException => (StatusCodes.Status400BadRequest, ex.Message),
             DomainException => (StatusCodes.Status409Conflict, ex.Message),
             _ => (StatusCodes.Status500InternalServerError, "Ett oväntat fel inträffade.")
         };
