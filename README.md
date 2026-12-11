@@ -25,9 +25,10 @@ hjälpa till *innan* någon kör ut, mäta **hur många återbesök som sparas**
 
 Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 
-- **Del A – Förstå kunden** (deadline 6 dec): kundfrågor, use cases, user stories, missbruksberättelser,
-  skisser, klickbar prototyp, teknisk plan, GitHub Project. *Pågår.*
-- **Del B – Bygg och leverera** (deadline 13 dec): bygg lösningen och driftsätt den. *Ej påbörjad.*
+- **Del A – Förstå kunden** (deadline 6 dec): företaget, kundfrågor, use cases, user stories,
+  missbruksberättelser, design/prototyp, teknisk plan, GitHub Project. *Klar.*
+- **Del B – Bygg och leverera** (deadline 13 dec): .NET 10 Web API + EF Core + React, inloggning
+  och roller, tester, CI och driftsatt app. *Pågår.*
 
 ## Dokumentation (Del A)
 

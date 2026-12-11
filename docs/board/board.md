@@ -1,6 +1,9 @@
 # Projekttavla (Kanban) – export
 
-Ögonblicksbild av GitHub Project-tavlan, exporterad **2026-12-10**.
+> **Provisorisk textexport.** Ersätts av **skärmdumpar av varje Project-vy** (Board, Tabell per epic,
+> Roadmap, "Must") när tavlan har byggts om enligt specen. Story-id:n uppdateras då till US-x.y.
+
+Ögonblicksbild av GitHub Project-tavlan.
 Levande tavla: https://github.com/users/Haval-Jalal/projects/8
 
 Varje kort är ett issue i repot. Labels: roll (elektriker/support/kvalitet/gemensamt) + prioritet
