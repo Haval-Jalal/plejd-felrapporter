@@ -6,12 +6,21 @@ namespace Plejd.Infrastructure.Services;
 
 public record NyRapport(int InstallationId, string Beskrivning, bool SlutkundPaverkad);
 
+/// <summary>En felrapport med en uppslagstabell från författar-id till e-post (för trådvisning).</summary>
+public record RapportDetalj(Felrapport Rapport, IReadOnlyDictionary<string, string> ForfattarEpost);
+
 public interface IFelrapportService
 {
     Task<Felrapport> SkapaAsync(int foretagId, string anvandarId, NyRapport input, CancellationToken ct);
 
     /// <summary>Listar felrapporter. <paramref name="foretagId"/> null = alla företag (support/kvalitet).</summary>
     Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, CancellationToken ct);
+
+    /// <summary>Hämtar en rapport med tråd och utpekade produkter. <paramref name="foretagId"/> null = alla.</summary>
+    Task<RapportDetalj> HamtaAsync(int rapportId, int? foretagId, CancellationToken ct);
+
+    /// <summary>Lägger till ett meddelande i tråden (US-2.5/US-3.3). Elektrikersvar flyttar Väntar på elektriker → Hanteras.</summary>
+    Task<RapportMeddelande> LaggTillMeddelandeAsync(int rapportId, int? foretagId, string anvandarId, bool forfattareArElektriker, string text, CancellationToken ct);
 }
 
 /// <summary>
@@ -58,5 +67,46 @@ public class FelrapportService : IFelrapportService
             q = q.Where(r => r.Installation.ForetagId == fid);
 
         return await q.OrderByDescending(r => r.Skapad).ToListAsync(ct);
+    }
+
+    public async Task<RapportDetalj> HamtaAsync(int rapportId, int? foretagId, CancellationToken ct)
+    {
+        var rapport = await _db.Felrapporter
+            .Include(r => r.Installation)
+            .Include(r => r.Meddelanden)
+            .Include(r => r.Produkter).ThenInclude(rp => rp.InstallationProdukt).ThenInclude(ip => ip.Produkt)
+            .FirstOrDefaultAsync(r => r.Id == rapportId && (foretagId == null || r.Installation.ForetagId == foretagId), ct)
+            ?? throw new ResursSaknasException("Felrapporten hittades inte.");
+
+        var forfattarIds = rapport.Meddelanden.Select(m => m.ForfattareId).Distinct().ToList();
+        var epost = await _db.Users
+            .Where(u => forfattarIds.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.Email ?? "", ct);
+
+        return new RapportDetalj(rapport, epost);
+    }
+
+    public async Task<RapportMeddelande> LaggTillMeddelandeAsync(int rapportId, int? foretagId, string anvandarId, bool forfattareArElektriker, string text, CancellationToken ct)
+    {
+        var rapport = await _db.Felrapporter
+            .Include(r => r.Installation)
+            .FirstOrDefaultAsync(r => r.Id == rapportId && (foretagId == null || r.Installation.ForetagId == foretagId), ct)
+            ?? throw new ResursSaknasException("Felrapporten hittades inte.");
+
+        var meddelande = new RapportMeddelande
+        {
+            FelrapportId = rapport.Id,
+            ForfattareId = anvandarId,
+            Text = text.Trim(),
+            Skapad = _clock.GetUtcNow().UtcDateTime
+        };
+        _db.RapportMeddelanden.Add(meddelande);
+
+        // När elektrikern svarar går ärendet tillbaka till Hanteras (no-op om det inte väntade).
+        if (forfattareArElektriker)
+            rapport.ElektrikerSvarade();
+
+        await _db.SaveChangesAsync(ct);
+        return meddelande;
     }
 }
