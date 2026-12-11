@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Plejd.Infrastructure.Auth;
 using Plejd.Infrastructure.Data;
 using Plejd.Infrastructure.Identity;
+using Plejd.Infrastructure.Services;
 
 namespace Plejd.Infrastructure;
 
@@ -42,6 +43,7 @@ public static class DependencyInjection
         .AddDefaultTokenProviders();
 
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IInstallationService, InstallationService>();
 
         return services;
     }
