@@ -2,6 +2,15 @@
 
 Levande tavla: https://github.com/users/Haval-Jalal/projects/8
 
+Vyerna ligger som flikar högst upp i projektet. Direktlänkar:
+
+| Vy | Länk |
+|----|------|
+| Tabell per epic | https://github.com/users/Haval-Jalal/projects/8/views/1 |
+| Board (per Status) | https://github.com/users/Haval-Jalal/projects/8/views/2 |
+| Roadmap (per Iteration) | https://github.com/users/Haval-Jalal/projects/8/views/3 |
+| Must (Must-stories) | https://github.com/users/Haval-Jalal/projects/8/views/4 |
+
 Den här mappen innehåller **skärmdumpar** av Project-tavlans fyra vyer (se checklistan längst ner).
 Texten nedan beskriver strukturen så att tavlan går att följa även i repot.
 
