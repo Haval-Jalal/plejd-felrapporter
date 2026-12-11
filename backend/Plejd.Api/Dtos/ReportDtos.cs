@@ -22,6 +22,9 @@ public record AndraStatusRequest(
 public record PekaUtProduktRequest(
     [Range(1, int.MaxValue)] int InstallationProduktId);
 
+public record AvslutaRequest(
+    [Required] string Utfall);
+
 public record SkapaMeddelandeRequest(
     [Required, StringLength(2000, MinimumLength = 1)] string Text);
 
