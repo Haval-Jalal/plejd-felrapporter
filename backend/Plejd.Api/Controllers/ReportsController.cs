@@ -32,14 +32,25 @@ public class ReportsController : ControllerBase
         return Created($"/api/reports/{rapport.Id}", Map(rapport));
     }
 
-    /// <summary>Listar felrapporter (US-2.3/US-3.1). Elektriker ser bara eget företag; support/kvalitet ser alla.</summary>
+    /// <summary>
+    /// Listar felrapporter som en kö, äldsta först (US-2.3/US-3.1). Elektriker ser bara eget företag;
+    /// support/kvalitet ser alla. Valfritt statusfilter via <c>?status=Ny|Hanteras|VantarPaElektriker|Avslutad</c>.
+    /// </summary>
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<RapportResponse>>> Lista(CancellationToken ct)
+    public async Task<ActionResult<IEnumerable<RapportResponse>>> Lista([FromQuery] string? status, CancellationToken ct)
     {
         if (!TryRollFilter(out var foretagId))
             return Forbid();
 
-        var rapporter = await _service.ListaAsync(foretagId, ct);
+        FelStatus? statusFilter = null;
+        if (!string.IsNullOrWhiteSpace(status))
+        {
+            if (!Enum.TryParse<FelStatus>(status, ignoreCase: true, out var parsed))
+                return Problem(statusCode: StatusCodes.Status400BadRequest, title: $"Okänd status: {status}.");
+            statusFilter = parsed;
+        }
+
+        var rapporter = await _service.ListaAsync(foretagId, statusFilter, ct);
         return Ok(rapporter.Select(Map));
     }
 
