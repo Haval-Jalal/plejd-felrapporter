@@ -1,78 +1,148 @@
-# User stories
+# User stories och missbruksberättelser
 
 Härledda ur [use casen](03-use-cases.md) och kundens svar ([02-kundfragor.md](02-kundfragor.md)).
-Format: _Som &lt;roll&gt; vill jag &lt;mål&gt; så att &lt;nytta&gt;_, med acceptanskriterier i Given/When/Then.
+Format: _Som &lt;roll&gt; vill jag &lt;mål&gt; så att &lt;nytta&gt;_, med acceptanskriterier i **Givet/När/Så**.
+Varje story har ett **id** (US-epik.nr), en **prioritet (MoSCoW)** och en länk till rätt use case.
 
-**Prioritet** (enligt kundens svar på fråga 10 och 8):
-- **P1** – Rapportering, supporthantering och inloggning/behörighet (viktigast).
-- **P2** – Statistik (kommer sist).
-- **Bra att ha** – elektrikerns 7-dagarsbekräftelse.
+## Epics
 
-Varje story blir ett issue i GitHub Project (label: roll + prioritet).
+| Epic | Namn |
+|------|------|
+| **Epic 1** | Inloggning & behörighet |
+| **Epic 2** | Rapportering (elektriker) |
+| **Epic 3** | Supporthantering |
+| **Epic 4** | Statistik (kvalitet) |
 
----
-
-## Elektriker
-
-### E1 – Registrera installation `P1` (UC1)
-Som elektriker vill jag registrera en installation (alias, byggnadstyp, ungefärlig yta, produkter) så att jag kan rapportera fel på den.
-- **Given** inloggad elektriker, **when** jag skapar en installation med alias och minst en produkt (modell + firmware), **then** sparas den med ett systemgenererat referensnummer och knyts till mitt företag.
-- **Given** att alias eller produkt saknas, **when** jag försöker spara, **then** får jag ett valideringsfel och inget sparas.
-
-### E2 – Rapportera fel `P1` (UC2)
-Som elektriker vill jag rapportera ett fel på en av företagets installationer och ange berörda produkter så att support kan hjälpa innan ett återbesök.
-- **Given** en installation som tillhör mitt företag, **when** jag skapar en rapport med felbeskrivning, valda produkter och flaggan "slutkund påverkad", **then** skapas rapporten med status **Ny**.
-- **Given** en installation som inte tillhör mitt företag, **when** jag försöker rapportera på den, **then** nekas jag.
-
-### E3 – Se företagets rapporter `P1` (UC2, UC7)
-Som elektriker vill jag se mitt företags rapporter och deras status så att jag vet vad som händer.
-- **Given** inloggad elektriker, **when** jag öppnar rapportlistan, **then** ser jag mitt företags rapporter men inte andra företags.
-
-### E4 – Svara support `P1` (UC3)
-Som elektriker vill jag svara när en rapport står i "Väntar på elektriker" så att support kan gå vidare.
-- **Given** en rapport i status **Väntar på elektriker**, **when** jag svarar, **then** återgår rapporten till **Hanteras**.
-
-### E5 – Bekräfta att besök ändå behövdes `Bra att ha` (UC5)
-Som elektriker vill jag inom 7 dagar kunna svara "Jag behövde ändå åka ut" så att statistiken blir rättvisande.
-- **Given** en rapport avslutad som "Löst på distans" för mindre än 7 dagar sedan, **when** jag markerar "behövde ändå åka ut", **then** räknas den **inte** som undvikt återbesök.
-- **Given** att mer än 7 dagar har gått, **when** jag öppnar rapporten, **then** är möjligheten stängd.
+**MoSCoW:** Must = krävs för att lösa kundens huvudproblem · Should = viktigt men inte blockerande ·
+Could = "bra att ha" · Won't = inte i den här versionen.
 
 ---
 
-## Support
+## Epic 1 – Inloggning & behörighet
 
-### S1 – Prioritera kön `P1` (UC3)
-Som support vill jag se öppna ärenden med äldsta först och se "slutkund påverkad" så att jag tar rätt ärende först.
-- **Given** flera öppna ärenden, **when** jag öppnar kön, **then** sorteras de med **äldsta öppna först** och flaggan **"slutkund påverkad"** syns på varje ärende.
-
-### S2 – Driva ärende `P1` (UC3)
-Som support vill jag ändra ett ärendes status så att den speglar var ärendet står.
-- **Given** ett ärende i status Ny, **when** jag börjar arbeta, **then** kan jag sätta **Hanteras**.
-- **Given** att jag behöver svar, **when** jag ställer en fråga, **then** kan jag sätta **Väntar på elektriker**.
-
-### S3 – Avsluta med utfall `P1` (UC4)
-Som support vill jag avsluta ett ärende och välja utfall så att vi kan mäta undvikna återbesök.
-- **Given** ett ärende under hantering, **when** jag avslutar och väljer **"Löst på distans"**, **then** sätts status **Avslutad** och utfallet registreras som undvikt återbesök.
-- **Given** att ett återbesök krävdes, **when** jag avslutar, **then** kan jag välja det utfallet istället.
+### US-1.1 – Logga in och se bara rätt data `Must` (UC7)
+Som användare vill jag logga in och bara se den data min roll tillåter, så att företagens data hålls åtskild.
+- **Givet** fel e-post eller fel lösenord, **När** jag loggar in, **Så** får jag **401** – samma svar oavsett vilket som var fel.
+- **Givet** inloggad elektriker, **När** jag hämtar rapporter, **Så** ser jag bara mitt företags rapporter.
+- **Givet** ingen, ändrad eller utgången token, **När** jag anropar API:t, **Så** får jag **401**.
 
 ---
 
-## Kvalitet
+## Epic 2 – Rapportering (elektriker)
 
-### K1 – Återkommande produkter `P2` (UC6)
-Som kvalitet vill jag se antal felrapporter per produkt så att jag hittar produkter som återkommer.
-- **Given** felrapporter kopplade till produkter, **when** jag öppnar statistiken, **then** ser jag antal rapporter per produkt, över alla företag.
+### US-2.1 – Registrera installation `Must` (UC1)
+Som elektriker vill jag registrera en installation (alias, byggnadstyp, yta, produkter) så att jag kan rapportera fel på den.
+- **Givet** inloggad elektriker, **När** jag sparar en installation med alias och minst en produkt (modell + firmware), **Så** skapas den med ett systemgenererat referensnummer och knyts till mitt företag.
+- **Givet** att alias eller produkt saknas, **När** jag försöker spara, **Så** får jag ett valideringsfel och inget sparas.
 
-### K2 – Sparade återbesök `P2` (UC6)
-Som kvalitet vill jag se antal sparade återbesök så att vi vet nyttan med systemet.
-- **Given** avslutade rapporter, **when** jag öppnar statistiken, **then** visas antal "Löst på distans" minus de som elektriker flaggat "åkte ändå ut" (E5).
+### US-2.2 – Rapportera fel `Must` (UC2)
+Som elektriker vill jag rapportera ett fel på företagets installation och ange berörda produkter, så att support kan hjälpa innan ett återbesök.
+- **Givet** en installation som tillhör mitt företag, **När** jag skapar en rapport med felbeskrivning, valda produkter och flaggan "slutkund påverkad", **Så** skapas rapporten med status **Ny**.
+- **Givet** en installation som inte tillhör mitt företag, **När** jag försöker rapportera på den, **Så** nekas jag.
+
+### US-2.3 – Se företagets rapporter `Must` (UC2, UC7)
+Som elektriker vill jag se mitt företags rapporter och deras status, så att jag vet vad som händer.
+- **Givet** inloggad elektriker, **När** jag öppnar rapportlistan, **Så** ser jag mitt företags rapporter men inte andra företags.
+
+### US-2.4 – Se rapportdetalj med meddelandetråd `Should` (UC3)
+Som elektriker vill jag öppna en rapport och se meddelandetråden, så att jag förstår vad support frågat.
+- **Givet** en rapport som tillhör mitt företag, **När** jag öppnar den, **Så** ser jag status, produkter, utfall och alla meddelanden i tidsordning.
+
+### US-2.5 – Svara support `Must` (UC3)
+Som elektriker vill jag svara när en rapport står i "Väntar på elektriker", så att support kan gå vidare.
+- **Givet** en rapport i status **Väntar på elektriker**, **När** jag skickar ett svar, **Så** återgår rapporten till **Hanteras** och mitt svar syns i tråden.
+
+### US-2.6 – Bekräfta att besök ändå behövdes `Could` (UC5)
+Som elektriker vill jag inom 7 dagar kunna svara "Jag behövde ändå åka ut", så att statistiken blir rättvisande.
+- **Givet** en rapport avslutad som "Löst på distans" för mindre än 7 dagar sedan, **När** jag markerar "behövde ändå åka ut", **Så** räknas den **inte** som undvikt återbesök.
+- **Givet** att mer än 7 dagar har gått, **När** jag öppnar rapporten, **Så** är möjligheten stängd.
+
+### US-2.7 – Push-notis vid svar `Won't` (framtida version)
+Som elektriker vill jag få en push-notis när support svarar, så att jag inte behöver kolla själv.
+- Inte med i v1 (kräver mobil push-infrastruktur). Dokumenterad för att visa gränsen.
 
 ---
 
-## Gemensamt (inloggning & behörighet)
+## Epic 3 – Supporthantering
 
-### A1 – Logga in och se bara rätt data `P1` (UC7)
-Som användare vill jag logga in och bara se den data min roll tillåter så att teamens data hålls åtskild.
-- **Given** fel e-post eller fel lösenord, **when** jag loggar in, **then** får jag **401** – samma svar oavsett vilket som var fel.
-- **Given** inloggad användare, **when** jag använder systemet, **then** ser elektriker sitt företags data medan support och kvalitet ser alla.
-- **Given** ingen token, en ändrad token eller en utgången token, **when** jag anropar API:t, **then** får jag **401**.
+### US-3.1 – Prioritera kön (äldsta först) `Must` (UC3)
+Som support vill jag se öppna ärenden med äldsta först och se "slutkund påverkad", så att jag tar rätt ärende först.
+- **Givet** flera öppna ärenden, **När** jag öppnar kön, **Så** sorteras de med **äldsta öppna först** och flaggan **"slutkund påverkad"** syns på varje ärende.
+
+### US-3.2 – Driva ärende (status) `Must` (UC3)
+Som support vill jag ändra ett ärendes status, så att den speglar var ärendet står.
+- **Givet** ett ärende i status Ny, **När** jag börjar arbeta, **Så** kan jag sätta **Hanteras**.
+- **Givet** att jag behöver svar, **När** jag begär det, **Så** kan jag sätta **Väntar på elektriker**.
+
+### US-3.3 – Meddela elektriker `Must` (UC3)
+Som support vill jag skicka en fråga till elektrikern på ett ärende, så att jag kan utreda på distans.
+- **Givet** ett ärende under hantering, **När** jag skickar ett meddelande, **Så** sparas det i tråden och elektrikern kan svara (US-2.5).
+
+### US-3.4 – Avsluta med utfall `Must` (UC4)
+Som support vill jag avsluta ett ärende och välja utfall, så att vi kan mäta undvikna återbesök.
+- **Givet** ett ärende under hantering, **När** jag avslutar och väljer **"Löst på distans"**, **Så** sätts status **Avslutad** och utfallet registreras som undvikt återbesök.
+- **Givet** att ett återbesök krävdes, **När** jag avslutar, **Så** kan jag välja det utfallet istället.
+
+---
+
+## Epic 4 – Statistik (kvalitet)
+
+### US-4.1 – Återkommande produkter `Should` (UC6)
+Som kvalitet vill jag se antal felrapporter per produkt, så att jag hittar produkter som återkommer.
+- **Givet** felrapporter kopplade till produkter, **När** jag öppnar statistiken, **Så** ser jag antal rapporter per produkt, över alla företag.
+
+### US-4.2 – Sparade återbesök `Should` (UC6)
+Som kvalitet vill jag se antal sparade återbesök, så att vi vet nyttan med systemet.
+- **Givet** avslutade rapporter, **När** jag öppnar statistiken, **Så** visas antal "Löst på distans" minus de som elektriker flaggat "åkte ändå ut" (US-2.6).
+
+---
+
+## Missbruksberättelser
+
+Hur systemet kan missbrukas, **vad som ska nekas**, och motåtgärden. Alla har etiketten `security` på sitt issue.
+Kopplar till veckans auth-tema (hashade lösenord, Identity, JWT med roll + företag, dataavgränsning).
+
+### MB-1 – Läsa ett annat företags rapporter
+Som **elektriker på företag A** vill jag läsa **företag B:s** rapporter.
+- **Nekas när:** begärd rapport/installation har ett företag ≠ tokenens företag → **403/404**.
+- **Motåtgärd:** företaget läses ur den signerade JWT:n; alla frågor filtreras på det. Hör till US-1.1 / US-2.3.
+
+### MB-2 – Rapportera åt ett annat företag
+Som **elektriker** vill jag manipulera företags-id i anropet och skapa installationer/rapporter åt ett annat företag.
+- **Nekas när:** företags-id i request-body skiljer sig från token, eller installationen inte ägs av mitt företag → **403**.
+- **Motåtgärd:** servern härleder företaget från token (ignorerar body) + ägarskapskontroll. Hör till US-2.1 / US-2.2.
+
+### MB-3 – Förfalska min roll
+Som **elektriker** vill jag ändra min roll till "support" för att se alla företags data.
+- **Nekas när:** token-payloaden är ändrad → signaturvalidering misslyckas → **401** innan behörighet prövas.
+- **Motåtgärd:** rollen läses ur signerade claims, aldrig från klienten. Hör till US-1.1.
+
+### MB-4 – Återanvända en utgången eller stulen token
+Som **angripare** vill jag använda en gammal token för att komma in.
+- **Nekas när:** `exp` passerat eller signaturen ogiltig → **401**.
+- **Motåtgärd:** `ValidateLifetime` + kort livslängd (15 min). Hör till US-1.1.
+
+### MB-5 – Gissa lösenord (brute force)
+Som **angripare** vill jag testa många lösenord mot login.
+- **Nekas när:** fler än 5 misslyckade försök → kontot låses (lockout); varje fel ger **samma 401**.
+- **Motåtgärd:** Identity-lockout; lösenord hashade (PBKDF2 + salt); svaret avslöjar inte om e-post eller lösenord var fel. Hör till US-1.1.
+
+### MB-6 – Fiffla med statistiken
+Som **elektriker** vill jag själv sätta utfallet "Löst på distans" för att få siffrorna att se bra ut.
+- **Nekas när:** någon utan support-roll försöker sätta utfall → **403**.
+- **Motåtgärd:** bara support får sätta utfall (rollbaserad behörighet); elektrikerns 7-dagarssvar är en separat, spårad flagga. Hör till US-3.4 / US-2.6.
+
+### MB-7 – Nå API:t utan token
+Som **angripare** vill jag anropa API:t direkt, förbi klienten, utan att logga in.
+- **Nekas när:** skyddad endpoint anropas utan giltig JWT → **401**.
+- **Motåtgärd:** alla skyddade endpoints kräver `[Authorize]`. Hör till US-1.1.
+
+### MB-8 – Komma åt lösenord ur en läckt databas
+Som **angripare med databasåtkomst** vill jag läsa användarnas lösenord.
+- **Nekas (skydd):** ingen klartext eller krypterat lösenord finns att läsa – bara hash (PBKDF2 + salt).
+- **Motåtgärd:** en läckt hash går inte att vända och kan inte återanvändas rakt av.
+
+### MB-9 – Hitta signeringsnyckeln i repot
+Som **angripare** vill jag hitta JWT-nyckeln i källkoden och skriva ut egna tokens.
+- **Nekas (skydd):** nyckeln finns inte i repot att hitta.
+- **Motåtgärd:** nyckeln i user-secrets/miljövariabel; Gitleaks i CI; appen vägrar starta utan nyckel (`ValidateOnStart`).
