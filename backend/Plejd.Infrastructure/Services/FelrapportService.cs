@@ -24,6 +24,9 @@ public interface IFelrapportService
 
     /// <summary>Lägger till ett meddelande i tråden (US-2.5/US-3.3). Elektrikersvar flyttar Väntar på elektriker → Hanteras.</summary>
     Task<RapportMeddelande> LaggTillMeddelandeAsync(int rapportId, int? foretagId, string anvandarId, bool forfattareArElektriker, string text, CancellationToken ct);
+
+    /// <summary>Support driver ärendet (US-3.2): sätter status till Hanteras eller Väntar på elektriker.</summary>
+    Task<Felrapport> AndraStatusAsync(int rapportId, FelStatus mal, CancellationToken ct);
 }
 
 /// <summary>
@@ -115,5 +118,28 @@ public class FelrapportService : IFelrapportService
 
         await _db.SaveChangesAsync(ct);
         return meddelande;
+    }
+
+    public async Task<Felrapport> AndraStatusAsync(int rapportId, FelStatus mal, CancellationToken ct)
+    {
+        var rapport = await _db.Felrapporter
+            .Include(r => r.Installation)
+            .FirstOrDefaultAsync(r => r.Id == rapportId, ct)
+            ?? throw new ResursSaknasException("Felrapporten hittades inte.");
+
+        switch (mal)
+        {
+            case FelStatus.Hanteras:
+                rapport.PaBorjaHantering();
+                break;
+            case FelStatus.VantarPaElektriker:
+                rapport.VantaPaElektriker();
+                break;
+            default:
+                throw new ValideringException("Status kan bara sättas till Hanteras eller VantarPaElektriker. Avslut sker via close.");
+        }
+
+        await _db.SaveChangesAsync(ct);
+        return rapport;
     }
 }
