@@ -16,6 +16,9 @@ public record RapportResponse(
     bool SlutkundPaverkad,
     DateTime Skapad);
 
+public record AndraStatusRequest(
+    [Required] string Status);
+
 public record SkapaMeddelandeRequest(
     [Required, StringLength(2000, MinimumLength = 1)] string Text);
 

@@ -87,6 +87,18 @@ public class ReportsController : ControllerBase
             new MeddelandeResponse(meddelande.Id, meddelande.ForfattareId, epost, meddelande.Text, meddelande.Skapad));
     }
 
+    /// <summary>Support driver ärendet (US-3.2): sätter status till Hanteras eller Väntar på elektriker.</summary>
+    [HttpPatch("{id:int}/status")]
+    [Authorize(Roles = Roller.Support)]
+    public async Task<ActionResult<RapportResponse>> AndraStatus(int id, AndraStatusRequest req, CancellationToken ct)
+    {
+        if (!Enum.TryParse<FelStatus>(req.Status, ignoreCase: true, out var mal))
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: $"Okänd status: {req.Status}.");
+
+        var rapport = await _service.AndraStatusAsync(id, mal, ct);
+        return Ok(Map(rapport));
+    }
+
     private bool TryGetForetagId(out int foretagId)
     {
         foretagId = 0;
