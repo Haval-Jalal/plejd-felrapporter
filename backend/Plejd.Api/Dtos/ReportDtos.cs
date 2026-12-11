@@ -15,3 +15,24 @@ public record RapportResponse(
     string Status,
     bool SlutkundPaverkad,
     DateTime Skapad);
+
+public record SkapaMeddelandeRequest(
+    [Required, StringLength(2000, MinimumLength = 1)] string Text);
+
+public record MeddelandeResponse(int Id, string ForfattareId, string? ForfattareEpost, string Text, DateTime Skapad);
+
+public record RapportProduktResponse(int InstallationProduktId, string Modell, string Firmware);
+
+public record RapportDetaljResponse(
+    int Id,
+    int InstallationId,
+    string InstallationAlias,
+    string Referensnummer,
+    string Beskrivning,
+    string Status,
+    bool SlutkundPaverkad,
+    string? Utfall,
+    DateTime Skapad,
+    DateTime? Avslutad,
+    IReadOnlyList<RapportProduktResponse> Produkter,
+    IReadOnlyList<MeddelandeResponse> Meddelanden);
