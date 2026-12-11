@@ -1,36 +1,58 @@
-# Projekttavla (Kanban) – export
+# Projekttavla (GitHub Project)
 
-> **Provisorisk textexport.** Ersätts av **skärmdumpar av varje Project-vy** (Board, Tabell per epic,
-> Roadmap, "Must") när tavlan har byggts om enligt specen. Story-id:n uppdateras då till US-x.y.
-
-Ögonblicksbild av GitHub Project-tavlan.
 Levande tavla: https://github.com/users/Haval-Jalal/projects/8
 
-Varje kort är ett issue i repot. Labels: roll (elektriker/support/kvalitet/gemensamt) + prioritet
-(P1 / P2 / bra att ha). Prioriteten följer kundens svar (rapportering + supporthantering först,
-statistik sist).
+Den här mappen innehåller **skärmdumpar** av Project-tavlans vyer (se checklistan längst ner).
+Texten nedan beskriver strukturen så att tavlan går att följa även i repot.
 
-## Todo
+## Milestones
 
-| # | Kort | Labels | Story |
-|---|------|--------|-------|
-| [#6](https://github.com/Haval-Jalal/plejd-felrapporter/issues/6) | E1 – Registrera installation | roll: elektriker · P1 | docs/03 (E1), docs/02 (UC1) |
-| [#7](https://github.com/Haval-Jalal/plejd-felrapporter/issues/7) | E2 – Rapportera fel | roll: elektriker · P1 | docs/03 (E2), docs/02 (UC2) |
-| [#8](https://github.com/Haval-Jalal/plejd-felrapporter/issues/8) | E3 – Se företagets rapporter | roll: elektriker · P1 | docs/03 (E3), docs/02 (UC2, UC7) |
-| [#9](https://github.com/Haval-Jalal/plejd-felrapporter/issues/9) | E4 – Svara support (Väntar på elektriker) | roll: elektriker · P1 | docs/03 (E4), docs/02 (UC3) |
-| [#10](https://github.com/Haval-Jalal/plejd-felrapporter/issues/10) | E5 – Bekräfta att besök ändå behövdes | roll: elektriker · bra att ha | docs/03 (E5), docs/02 (UC5) |
-| [#11](https://github.com/Haval-Jalal/plejd-felrapporter/issues/11) | S1 – Prioritera kön (äldsta först) | roll: support · P1 | docs/03 (S1), docs/02 (UC3) |
-| [#12](https://github.com/Haval-Jalal/plejd-felrapporter/issues/12) | S2 – Driva ärende (status) | roll: support · P1 | docs/03 (S2), docs/02 (UC3) |
-| [#13](https://github.com/Haval-Jalal/plejd-felrapporter/issues/13) | S3 – Avsluta med utfall | roll: support · P1 | docs/03 (S3), docs/02 (UC4) |
-| [#14](https://github.com/Haval-Jalal/plejd-felrapporter/issues/14) | K1 – Återkommande produkter | roll: kvalitet · P2 | docs/03 (K1), docs/02 (UC6) |
-| [#15](https://github.com/Haval-Jalal/plejd-felrapporter/issues/15) | K2 – Sparade återbesök | roll: kvalitet · P2 | docs/03 (K2), docs/02 (UC6) |
-| [#16](https://github.com/Haval-Jalal/plejd-felrapporter/issues/16) | A1 – Inloggning & rollstyrd åtkomst | roll: gemensamt · P1 | docs/03 (A1), docs/02 (UC7) |
+| Milestone | Innehåll |
+|-----------|----------|
+| **Del A – Krav & design** | Kundanalys, use cases, user stories, teknisk plan, skisser, prototyp. Inlämnad 10 dec. |
+| **Del B – Implementation** | API, EF Core, React, auth (Identity + JWT), tester, CI/CD, drift. |
 
-## Done
+## Epics och stories
 
-| # | Kort | Labels |
-|---|------|--------|
-| [#17](https://github.com/Haval-Jalal/plejd-felrapporter/issues/17) | Klickbar prototyp | documentation |
+Varje epic är ett issue (`epic`-label) som grupperar sina user stories. Story-id följer
+[docs/04-user-stories.md](../04-user-stories.md); use case i [docs/03-use-cases.md](../03-use-cases.md).
 
-**Summering:** 12 kort – 11 i Todo, 1 i Done (den klickbara prototypen är byggd).
-Bygget (Del B) betar av Todo-korten i MVP-ordning: rapportering → supporthantering → statistik.
+### [Epic 1 – Inloggning & behörighet](https://github.com/Haval-Jalal/plejd-felrapporter/issues/22)
+| # | Story | Roll | Prioritet |
+|---|-------|------|-----------|
+| [#16](https://github.com/Haval-Jalal/plejd-felrapporter/issues/16) | US-1.1 Logga in och se bara rätt data (UC7) | gemensamt | Must |
+
+### [Epic 2 – Rapportering (elektriker)](https://github.com/Haval-Jalal/plejd-felrapporter/issues/23)
+| # | Story | Roll | Prioritet |
+|---|-------|------|-----------|
+| [#6](https://github.com/Haval-Jalal/plejd-felrapporter/issues/6) | US-2.1 Registrera installation (UC1) | elektriker | Must |
+| [#7](https://github.com/Haval-Jalal/plejd-felrapporter/issues/7) | US-2.2 Rapportera fel (UC2) | elektriker | Must |
+| [#8](https://github.com/Haval-Jalal/plejd-felrapporter/issues/8) | US-2.3 Se företagets rapporter (UC2, UC7) | elektriker | Must |
+| [#9](https://github.com/Haval-Jalal/plejd-felrapporter/issues/9) | US-2.4/2.5 Rapportdetalj & svara support (UC3) | elektriker | Should/Must |
+| [#10](https://github.com/Haval-Jalal/plejd-felrapporter/issues/10) | US-2.6 Bekräfta att besök ändå behövdes (UC5) | elektriker | Could |
+
+### [Epic 3 – Supporthantering](https://github.com/Haval-Jalal/plejd-felrapporter/issues/24)
+| # | Story | Roll | Prioritet |
+|---|-------|------|-----------|
+| [#11](https://github.com/Haval-Jalal/plejd-felrapporter/issues/11) | US-3.1 Prioritera kön (UC3) | support | Must |
+| [#12](https://github.com/Haval-Jalal/plejd-felrapporter/issues/12) | US-3.2 Driva ärende / status (UC3) | support | Must |
+| [#13](https://github.com/Haval-Jalal/plejd-felrapporter/issues/13) | US-3.4 Avsluta med utfall, inkl. Produktbyte (UC4) | support | Must |
+| [#26](https://github.com/Haval-Jalal/plejd-felrapporter/issues/26) | US-3.5 Peka ut produkt (UC3) | support | Must |
+| [#27](https://github.com/Haval-Jalal/plejd-felrapporter/issues/27) | US-3.6 Återöppna ≤30 dgr (UC8) | support | Should |
+
+### [Epic 4 – Statistik (kvalitet)](https://github.com/Haval-Jalal/plejd-felrapporter/issues/25)
+| # | Story | Roll | Prioritet |
+|---|-------|------|-----------|
+| [#14](https://github.com/Haval-Jalal/plejd-felrapporter/issues/14) | US-4.1 Återkommande produkter (UC6) | kvalitet | Should |
+| [#15](https://github.com/Haval-Jalal/plejd-felrapporter/issues/15) | US-4.2 Sparade återbesök (UC6) | kvalitet | Should |
+| [#28](https://github.com/Haval-Jalal/plejd-felrapporter/issues/28) | US-4.3 Flagga produkt (UC9) | kvalitet | Could |
+
+### Missbruksberättelser (`security`)
+MB-1…MB-9 i [docs/04-user-stories.md](../04-user-stories.md) – varje med "nekas när"-kriterium.
+
+## Skärmdumpar att lägga i den här mappen
+
+- [ ] `board.png` – Board-vyn (kolumner Todo / In progress / Done)
+- [ ] `tabell-per-epic.png` – Table-vy grupperad på epic
+- [ ] `roadmap.png` – Roadmap/tidslinje med milestones
+- [ ] `must.png` – filtrerad vy som bara visar Must-stories
