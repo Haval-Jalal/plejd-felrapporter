@@ -15,3 +15,6 @@ secrets.json
 *.swp
 .DS_Store
 Thumbs.db
+
+# Lokala arbetsanteckningar (ej del av projektet)
+/_lokalt/

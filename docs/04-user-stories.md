@@ -36,9 +36,10 @@ Som elektriker vill jag registrera en installation (alias, byggnadstyp, yta, pro
 - **Givet** att alias eller produkt saknas, **När** jag försöker spara, **Så** får jag ett valideringsfel och inget sparas.
 
 ### US-2.2 – Rapportera fel `Must` (UC2)
-Som elektriker vill jag rapportera ett fel på företagets installation och ange berörda produkter, så att support kan hjälpa innan ett återbesök.
-- **Givet** en installation som tillhör mitt företag, **När** jag skapar en rapport med felbeskrivning, valda produkter och flaggan "slutkund påverkad", **Så** skapas rapporten med status **Ny**.
+Som elektriker vill jag rapportera ett fel på företagets installation, så att support kan hjälpa innan ett återbesök.
+- **Givet** en installation som tillhör mitt företag, **När** jag skapar en rapport med felbeskrivning och flaggan "slutkund påverkad", **Så** skapas rapporten med status **Ny**.
 - **Givet** en installation som inte tillhör mitt företag, **När** jag försöker rapportera på den, **Så** nekas jag.
+- *Jag anger **inte** vilken produkt som felar – det pekar supporten ut under hanteringen (US-3.5).*
 
 ### US-2.3 – Se företagets rapporter `Must` (UC2, UC7)
 Som elektriker vill jag se mitt företags rapporter och deras status, så att jag vet vad som händer.
@@ -81,7 +82,18 @@ Som support vill jag skicka en fråga till elektrikern på ett ärende, så att 
 ### US-3.4 – Avsluta med utfall `Must` (UC4)
 Som support vill jag avsluta ett ärende och välja utfall, så att vi kan mäta undvikna återbesök.
 - **Givet** ett ärende under hantering, **När** jag avslutar och väljer **"Löst på distans"**, **Så** sätts status **Avslutad** och utfallet registreras som undvikt återbesök.
-- **Givet** att ett återbesök krävdes, **När** jag avslutar, **Så** kan jag välja det utfallet istället.
+- **Givet** att ett återbesök krävdes eller en produkt byttes, **När** jag avslutar, **Så** kan jag välja utfallet **"Återbesök krävdes"** eller **"Produktbyte"** istället.
+- **Givet** att inget utfall valts, **När** jag försöker avsluta, **Så** nekas avslutet (valideringsfel).
+
+### US-3.5 – Peka ut produkt på rapport `Must` (UC3)
+Som support vill jag ange vilken produkt felet gäller, så att kvalitetsstatistiken blir korrekt.
+- **Givet** ett ärende under hantering, **När** jag väljer en av installationens produkter som felande, **Så** knyts produkten till rapporten (RapportProdukt).
+- **Givet** utfallet "Produktbyte", **När** jag avslutar, **Så** krävs att en produkt är utpekad.
+
+### US-3.6 – Återöppna avslutad rapport `Should` (UC8)
+Som support vill jag kunna återöppna ett avslutat ärende inom 30 dagar, så att ett återkommande fel hanteras på samma ärende.
+- **Givet** en rapport avslutad för mindre än 30 dagar sedan, **När** jag väljer "Återöppna", **Så** går status tillbaka till **Hanteras** och utfallet nollställs.
+- **Givet** att mer än 30 dagar har gått, **När** jag öppnar rapporten, **Så** är "Återöppna" inte tillgängligt.
 
 ---
 
@@ -89,11 +101,16 @@ Som support vill jag avsluta ett ärende och välja utfall, så att vi kan mäta
 
 ### US-4.1 – Återkommande produkter `Should` (UC6)
 Som kvalitet vill jag se antal felrapporter per produkt, så att jag hittar produkter som återkommer.
-- **Givet** felrapporter kopplade till produkter, **När** jag öppnar statistiken, **Så** ser jag antal rapporter per produkt, över alla företag.
+- **Givet** felrapporter kopplade till produkter, **När** jag öppnar statistiken, **Så** ser jag antal rapporter per produkt (**modell + firmware**), över alla företag.
 
 ### US-4.2 – Sparade återbesök `Should` (UC6)
 Som kvalitet vill jag se antal sparade återbesök, så att vi vet nyttan med systemet.
 - **Givet** avslutade rapporter, **När** jag öppnar statistiken, **Så** visas antal "Löst på distans" minus de som elektriker flaggat "åkte ändå ut" (US-2.6).
+
+### US-4.3 – Flagga produkt `Could` (UC9)
+Som kvalitet vill jag flagga en produkt som återkommer, så att den lyfts för utredning.
+- **Givet** en produkt i statistiken, **När** jag sätter en flagga med en kort notering, **Så** visas produkten som flaggad ("under utredning").
+- **Givet** en redan flaggad produkt, **När** jag flaggar igen, **Så** uppdateras noteringen i stället för att dubbleras.
 
 ---
 
