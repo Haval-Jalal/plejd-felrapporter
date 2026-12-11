@@ -25,26 +25,27 @@ hjälpa till *innan* någon kör ut, mäta **hur många återbesök som sparas**
 
 Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 
-- **Del A – Förstå kunden** (deadline 6 dec): kundfrågor, use cases, user stories, missbruksberättelser,
-  skisser, klickbar prototyp, teknisk plan, GitHub Project. *Pågår.*
-- **Del B – Bygg och leverera** (deadline 13 dec): bygg lösningen och driftsätt den. *Ej påbörjad.*
+- **Del A – Förstå kunden** (deadline 6 dec): företaget, kundfrågor, use cases, user stories,
+  missbruksberättelser, design/prototyp, teknisk plan, GitHub Project. *Klar.*
+- **Del B – Bygg och leverera** (deadline 13 dec): .NET 10 Web API + EF Core + React, inloggning
+  och roller, tester, CI och driftsatt app. *Pågår.*
 
 ## Dokumentation (Del A)
 
 | Dokument | Innehåll |
 |----------|----------|
-| [docs/01-kundfragor.md](docs/01-kundfragor.md) | De 10 frågorna + kundens svar |
-| [docs/02-use-cases.md](docs/02-use-cases.md) | Use cases för de centrala flödena |
-| [docs/03-user-stories.md](docs/03-user-stories.md) | User stories per roll med acceptanskriterier |
-| [docs/04-missbruksberattelser.md](docs/04-missbruksberattelser.md) | Missbruksberättelser (hot & motåtgärder) |
-| [docs/05-teknisk-plan.md](docs/05-teknisk-plan.md) | Stack, arkitektur, datamodell, nyckeltal, drift |
-| [docs/06-skisser-prototyp.md](docs/06-skisser-prototyp.md) | Skisser och länk till klickbar prototyp |
-
-Se även [AI-logg.md](AI-logg.md) – hur AI-verktyg använts i arbetet.
+| [docs/01-foretaget.md](docs/01-foretaget.md) | Företaget, intressenter, personas, problem & scope |
+| [docs/02-kundfragor.md](docs/02-kundfragor.md) | De 10 frågorna, kundens svar och vad varje svar ändrade |
+| [docs/03-use-cases.md](docs/03-use-cases.md) | Use case-diagram + use cases för de centrala flödena |
+| [docs/04-user-stories.md](docs/04-user-stories.md) | User stories (MoSCoW) + missbruksberättelser |
+| [docs/05-design/](docs/05-design/) | Skisser/wireframes och länk till klickbar prototyp |
+| [docs/06-teknisk-plan.md](docs/06-teknisk-plan.md) | Domänmodell, arkitektur, API, behörighetsmatris, mätvärden |
+| [docs/ai-logg.md](docs/ai-logg.md) | Hur AI-verktyg använts och vad som ändrades |
+| [docs/board/](docs/board/) | Skärmdumpar/export av GitHub Project-vyerna |
 
 ## Länkar
 
-- **GitHub Project (Kanban):** https://github.com/users/Haval-Jalal/projects/8 (export i [`board/board.md`](board/board.md))
+- **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8
 - **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
 
 ## Planerad teknik (Del B)

@@ -1,11 +1,11 @@
 # Skisser och klickbar prototyp
 
 Wireframes (skisser) per roll för de centrala vyerna. Varje skiss anger vilka
-[user stories](03-user-stories.md) den täcker.
+[user stories](../04-user-stories.md) den täcker.
 
 > **Klickbar prototyp:** ✅ klar. Interaktiv HTML-prototyp som bygger på skisserna nedan.
 > - **Live (klickbar):** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY
-> - **Källkod i repot:** [`prototype/index.html`](../prototype/index.html)
+> - **Källkod i repot:** [`prototype/index.html`](../../prototype/index.html)
 >
 > Byt roll högst upp (Inloggning · Elektriker · Support · Kvalitet) och klicka mellan skärmarna.
 
@@ -13,7 +13,7 @@ Wireframes (skisser) per roll för de centrala vyerna. Varje skiss anger vilka
 
 ## Gemensamt
 
-### Inloggning `A1`
+### Inloggning `US-1.1`
 ```
 +------------------------------------------+
 |                 Plejd                    |
@@ -33,7 +33,7 @@ Efter login dirigeras användaren till rätt startvy utifrån sin roll.
 
 ## Elektriker
 
-### Rapportlista – företagets rapporter `E3`
+### Rapportlista – företagets rapporter `US-2.3`
 ```
 +--------------------------------------------------------------+
 | Plejd · Elektriker            Företag: Elbolaget AB   [Logga ut]|
@@ -49,7 +49,7 @@ Efter login dirigeras användaren till rätt startvy utifrån sin roll.
 ```
 "Väntar på dig" markerar rapporter i status *Väntar på elektriker*.
 
-### Skapa installation `E1`
+### Skapa installation `US-2.1`
 ```
 +----------------------------------------------+
 | Ny installation                              |
@@ -68,7 +68,7 @@ Efter login dirigeras användaren till rätt startvy utifrån sin roll.
 +----------------------------------------------+
 ```
 
-### Skapa rapport `E2`
+### Skapa rapport `US-2.2`
 ```
 +----------------------------------------------+
 | Ny felrapport                                |
@@ -86,7 +86,7 @@ Efter login dirigeras användaren till rätt startvy utifrån sin roll.
 +----------------------------------------------+
 ```
 
-### Rapportdetalj (elektriker) `E4` `E5`
+### Rapportdetalj (elektriker) `US-2.4` `US-2.5` `US-2.6`
 ```
 +----------------------------------------------+
 | Rapport #1030 · Villa Ek · Status: Avslutad  |
@@ -108,7 +108,7 @@ Knappen "Jag behövde ändå åka ut" visas bara inom 7 dagar efter "Löst på d
 
 ## Support
 
-### Kö – öppna ärenden `S1`
+### Kö – öppna ärenden `US-3.1`
 ```
 +------------------------------------------------------------------+
 | Plejd · Support                                     [Logga ut]   |
@@ -123,7 +123,7 @@ Knappen "Jag behövde ändå åka ut" visas bara inom 7 dagar efter "Löst på d
 ```
 Sorterat med äldsta öppna först. "⚠ Påverkad" = slutkund påverkad.
 
-### Ärendedetalj (support) `S2` `S3`
+### Ärendedetalj (support) `US-3.2` `US-3.3` `US-3.4`
 ```
 +------------------------------------------------------------------+
 | Rapport #1050 · Elbolaget AB · Villa Nord                        |
@@ -145,7 +145,7 @@ Sorterat med äldsta öppna först. "⚠ Påverkad" = slutkund påverkad.
 
 ## Kvalitet
 
-### Statistik `K1` `K2`
+### Statistik `US-4.1` `US-4.2`
 ```
 +------------------------------------------------------------------+
 | Plejd · Kvalitet                                    [Logga ut]   |
@@ -170,4 +170,4 @@ Kvalitet ser alla företag.
 
 Den klickbara prototypen är byggd från skisserna ovan:
 - **Live:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY
-- **Källkod:** [`prototype/index.html`](../prototype/index.html)
+- **Källkod:** [`prototype/index.html`](../../prototype/index.html)
