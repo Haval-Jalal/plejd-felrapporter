@@ -47,6 +47,7 @@ public static class DependencyInjection
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IInstallationService, InstallationService>();
         services.AddScoped<IFelrapportService, FelrapportService>();
+        services.AddScoped<IStatistikService, StatistikService>();
 
         return services;
     }
