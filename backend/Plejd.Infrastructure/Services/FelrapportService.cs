@@ -13,8 +13,11 @@ public interface IFelrapportService
 {
     Task<Felrapport> SkapaAsync(int foretagId, string anvandarId, NyRapport input, CancellationToken ct);
 
-    /// <summary>Listar felrapporter. <paramref name="foretagId"/> null = alla företag (support/kvalitet).</summary>
-    Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, CancellationToken ct);
+    /// <summary>
+    /// Listar felrapporter som en kö, äldsta först (US-3.1). <paramref name="foretagId"/> null = alla
+    /// företag (support/kvalitet); <paramref name="status"/> filtrerar på status när det anges.
+    /// </summary>
+    Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, FelStatus? status, CancellationToken ct);
 
     /// <summary>Hämtar en rapport med tråd och utpekade produkter. <paramref name="foretagId"/> null = alla.</summary>
     Task<RapportDetalj> HamtaAsync(int rapportId, int? foretagId, CancellationToken ct);
@@ -58,7 +61,7 @@ public class FelrapportService : IFelrapportService
         return rapport;
     }
 
-    public async Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, CancellationToken ct)
+    public async Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, FelStatus? status, CancellationToken ct)
     {
         var q = _db.Felrapporter.Include(r => r.Installation).AsQueryable();
 
@@ -66,7 +69,11 @@ public class FelrapportService : IFelrapportService
         if (foretagId is int fid)
             q = q.Where(r => r.Installation.ForetagId == fid);
 
-        return await q.OrderByDescending(r => r.Skapad).ToListAsync(ct);
+        if (status is FelStatus s)
+            q = q.Where(r => r.Status == s);
+
+        // Kö: äldsta först, med id som tiebreaker för stabil ordning.
+        return await q.OrderBy(r => r.Skapad).ThenBy(r => r.Id).ToListAsync(ct);
     }
 
     public async Task<RapportDetalj> HamtaAsync(int rapportId, int? foretagId, CancellationToken ct)
