@@ -27,6 +27,9 @@ public interface IFelrapportService
 
     /// <summary>Support driver ärendet (US-3.2): sätter status till Hanteras eller Väntar på elektriker.</summary>
     Task<Felrapport> AndraStatusAsync(int rapportId, FelStatus mal, CancellationToken ct);
+
+    /// <summary>Support pekar ut vilken av installationens produkter felet gäller (US-3.5).</summary>
+    Task<Felrapport> PekaUtProduktAsync(int rapportId, int installationProduktId, CancellationToken ct);
 }
 
 /// <summary>
@@ -139,6 +142,24 @@ public class FelrapportService : IFelrapportService
                 throw new ValideringException("Status kan bara sättas till Hanteras eller VantarPaElektriker. Avslut sker via close.");
         }
 
+        await _db.SaveChangesAsync(ct);
+        return rapport;
+    }
+
+    public async Task<Felrapport> PekaUtProduktAsync(int rapportId, int installationProduktId, CancellationToken ct)
+    {
+        var rapport = await _db.Felrapporter
+            .Include(r => r.Produkter)
+            .FirstOrDefaultAsync(r => r.Id == rapportId, ct)
+            ?? throw new ResursSaknasException("Felrapporten hittades inte.");
+
+        // Produkten måste vara en av installationens produkter (annars blir statistiken fel).
+        var tillhorInstallationen = await _db.InstallationProdukter
+            .AnyAsync(ip => ip.Id == installationProduktId && ip.InstallationId == rapport.InstallationId, ct);
+        if (!tillhorInstallationen)
+            throw new ValideringException("Produkten tillhör inte rapportens installation.");
+
+        rapport.PekaUtProdukt(installationProduktId);
         await _db.SaveChangesAsync(ct);
         return rapport;
     }

@@ -64,6 +64,20 @@ public class Felrapport
             Status = FelStatus.Hanteras;
     }
 
+    /// <summary>
+    /// Support pekar ut vilken av installationens produkter felet gäller (US-3.5). Bara medan ärendet
+    /// är under hantering. Idempotent: samma produkt läggs inte till två gånger. Att produkten verkligen
+    /// tillhör installationen kontrolleras i tjänstelagret (kräver databasuppslag).
+    /// </summary>
+    public void PekaUtProdukt(int installationProduktId)
+    {
+        if (Status is not (FelStatus.Hanteras or FelStatus.VantarPaElektriker))
+            throw new DomainException($"Kan bara peka ut produkt medan ärendet hanteras, inte {Status}.");
+        if (Produkter.Any(p => p.InstallationProduktId == installationProduktId))
+            return;
+        Produkter.Add(new RapportProdukt { InstallationProduktId = installationProduktId });
+    }
+
     /// <summary>Support avslutar och sätter utfall (US-3.4). Produktbyte kräver utpekad produkt (US-3.5).</summary>
     public void Avsluta(Utfall utfall, DateTime nu)
     {

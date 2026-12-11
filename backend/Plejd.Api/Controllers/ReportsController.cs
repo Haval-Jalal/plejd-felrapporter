@@ -99,6 +99,16 @@ public class ReportsController : ControllerBase
         return Ok(Map(rapport));
     }
 
+    /// <summary>Support pekar ut vilken av installationens produkter felet gäller (US-3.5), underlag för kvalitetsstatistiken.</summary>
+    [HttpPatch("{id:int}/product")]
+    [Authorize(Roles = Roller.Support)]
+    public async Task<ActionResult<RapportDetaljResponse>> PekaUtProdukt(int id, PekaUtProduktRequest req, CancellationToken ct)
+    {
+        await _service.PekaUtProduktAsync(id, req.InstallationProduktId, ct);
+        var detalj = await _service.HamtaAsync(id, null, ct);
+        return Ok(MapDetalj(detalj));
+    }
+
     private bool TryGetForetagId(out int foretagId)
     {
         foretagId = 0;
