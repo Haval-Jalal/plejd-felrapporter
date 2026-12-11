@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Plejd.Infrastructure.Auth;
 using Plejd.Infrastructure.Data;
 using Plejd.Infrastructure.Identity;
@@ -42,8 +43,10 @@ public static class DependencyInjection
         .AddEntityFrameworkStores<PlejdDbContext>()
         .AddDefaultTokenProviders();
 
+        services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IInstallationService, InstallationService>();
+        services.AddScoped<IFelrapportService, FelrapportService>();
 
         return services;
     }
