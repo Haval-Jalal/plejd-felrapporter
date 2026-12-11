@@ -1,7 +1,7 @@
 # Use cases
 
 De centrala flödena i systemet, i standardform. Aktörer, villkor och utfall följer kundens svar
-(se [01-kundfragor.md](01-kundfragor.md)).
+(se [02-kundfragor.md](02-kundfragor.md)).
 
 **Aktörer:** Elektriker, Support, Kvalitet.
 **Statusar på en felrapport:** Ny → Hanteras → Väntar på elektriker → Avslutad.
