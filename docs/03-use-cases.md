@@ -6,6 +6,33 @@ De centrala flödena i systemet, i standardform. Aktörer, villkor och utfall f�
 **Aktörer:** Elektriker, Support, Kvalitet.
 **Statusar på en felrapport:** Ny → Hanteras → Väntar på elektriker → Avslutad.
 
+## Use case-diagram
+
+```mermaid
+flowchart LR
+    E([Elektriker])
+    S([Support])
+    K([Kvalitet])
+    subgraph System["Plejd Felrapportering"]
+      UC1((UC1 Skapa installation))
+      UC2((UC2 Rapportera fel))
+      UC3((UC3 Hantera felrapport))
+      UC4((UC4 Avsluta med utfall))
+      UC5((UC5 Bekräfta återbesök))
+      UC6((UC6 Se statistik))
+      UC7((UC7 Logga in))
+    end
+    E --> UC1
+    E --> UC2
+    E --> UC5
+    E --> UC7
+    S --> UC3
+    S --> UC4
+    S --> UC7
+    K --> UC6
+    K --> UC7
+```
+
 ---
 
 ## UC1 – Skapa installation
