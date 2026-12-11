@@ -3,9 +3,10 @@
 useDefault = true
 
 [allowlist]
-description = "Avsiktliga publika demo-uppgifter (dokumenterade i README, används endast för seed av demokonton)."
+description = "Avsiktliga publika demo-uppgifter och påhittade testnycklar (ingen riktig hemlighet)."
 regexes = [
   '''Test1234!''',
+  '''test-signing-key-minst-32-tecken-0123456789''',
 ]
 paths = [
   '''\.env\.example''',
