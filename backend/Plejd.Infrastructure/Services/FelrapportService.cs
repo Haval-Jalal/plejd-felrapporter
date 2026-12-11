@@ -30,6 +30,9 @@ public interface IFelrapportService
 
     /// <summary>Support pekar ut vilken av installationens produkter felet gäller (US-3.5).</summary>
     Task<Felrapport> PekaUtProduktAsync(int rapportId, int installationProduktId, CancellationToken ct);
+
+    /// <summary>Support avslutar ärendet och sätter utfall (US-3.4). Produktbyte kräver utpekad produkt.</summary>
+    Task<Felrapport> AvslutaAsync(int rapportId, Utfall utfall, CancellationToken ct);
 }
 
 /// <summary>
@@ -160,6 +163,18 @@ public class FelrapportService : IFelrapportService
             throw new ValideringException("Produkten tillhör inte rapportens installation.");
 
         rapport.PekaUtProdukt(installationProduktId);
+        await _db.SaveChangesAsync(ct);
+        return rapport;
+    }
+
+    public async Task<Felrapport> AvslutaAsync(int rapportId, Utfall utfall, CancellationToken ct)
+    {
+        var rapport = await _db.Felrapporter
+            .Include(r => r.Produkter)   // Produktbyte kräver att en produkt pekats ut
+            .FirstOrDefaultAsync(r => r.Id == rapportId, ct)
+            ?? throw new ResursSaknasException("Felrapporten hittades inte.");
+
+        rapport.Avsluta(utfall, _clock.GetUtcNow().UtcDateTime);
         await _db.SaveChangesAsync(ct);
         return rapport;
     }

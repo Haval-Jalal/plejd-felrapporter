@@ -109,6 +109,19 @@ public class ReportsController : ControllerBase
         return Ok(MapDetalj(detalj));
     }
 
+    /// <summary>Support avslutar ärendet och väljer utfall (US-3.4). Produktbyte kräver utpekad produkt.</summary>
+    [HttpPost("{id:int}/close")]
+    [Authorize(Roles = Roller.Support)]
+    public async Task<ActionResult<RapportDetaljResponse>> Avsluta(int id, AvslutaRequest req, CancellationToken ct)
+    {
+        if (!Enum.TryParse<Utfall>(req.Utfall, ignoreCase: true, out var utfall))
+            return Problem(statusCode: StatusCodes.Status400BadRequest, title: $"Okänt utfall: {req.Utfall}.");
+
+        await _service.AvslutaAsync(id, utfall, ct);
+        var detalj = await _service.HamtaAsync(id, null, ct);
+        return Ok(MapDetalj(detalj));
+    }
+
     private bool TryGetForetagId(out int foretagId)
     {
         foretagId = 0;
