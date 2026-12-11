@@ -50,21 +50,45 @@ Varje epic är ett issue (`epic`-label) som grupperar sina user stories. Story-i
 ### Missbruksberättelser (`security`)
 MB-1…MB-9 i [docs/04-user-stories.md](../04-user-stories.md) – varje med "nekas när"-kriterium.
 
+## Fält (custom fields)
+
+Projektet använder följande fält på varje kort:
+
+| Fält | Värden |
+|------|--------|
+| **Status** | Todo · In Progress · Done |
+| **Priority** (MoSCoW) | Must · Should · Could · Won't |
+| **Korttyp** | Epic · Story · Design |
+| **Epic** | 1 Inloggning & behörighet · 2 Rapportering · 3 Supporthantering · 4 Statistik |
+| **Role** | Elektriker · Support · Kvalitet · Alla |
+| **Size** | XS · S · M · L |
+| **Iteration** | Iteration 1–3 (sprintar à 2 veckor) |
+| **Milestone** (inbyggd) | Del A – Krav & design · Del B – Implementation |
+
+Sprintindelning: **Iteration 1** inloggning + rapportering (elektriker), **Iteration 2**
+supporthantering, **Iteration 3** statistik (kvalitet).
+
 ## Skärmdumpar av Project-vyerna
 
-Projektet använder custom fields **Status**, **Priority (MoSCoW)**, **Korttyp** och **Epic**, samt
-inbyggd **Milestone** (Del A / Del B).
+Fyra vyer enligt kravet, en per rad nedan.
 
-### Board-vy (Status: Todo / In Progress / Done)
+### 1. Board – kolumner per Status
+Todo / In Progress / Done.
 ![Board-vy](board.png)
 
-### Tabell-vy (alla kort med status)
-![Tabell-vy](table.png)
+### 2. Tabell per epic – med Priority, Size, Role och Iteration
+Grupperad per epic; varje kort visar status, prioritet, roll, storlek och sprint.
+![Tabell per epic](table.png)
 
-### Roadmap-vy (tidslinje)
+### 3. Roadmap – tidslinje per Iteration
+Korten placeras som staplar över sin sprint (Iteration start → Iteration end).
 ![Roadmap-vy](roadmap.png)
 
-- [x] `board.png` – Board-vyn
-- [x] `table.png` – Tabell-vyn
-- [x] `roadmap.png` – Roadmap-vyn
-- [ ] `must.png` – filtrerad vy som bara visar Must-stories *(valfri, för VG)*
+### 4. Must – bara Must-stories, grupperade per epic
+Filtret `priority:Must` visar de nio stories som löser kundens huvudproblem.
+![Must-vy](must.png)
+
+- [x] `board.png` – Board (per Status)
+- [x] `table.png` – Tabell per epic (Priority, Size, Role, Iteration)
+- [x] `roadmap.png` – Roadmap (per Iteration)
+- [x] `must.png` – Must-vy (filtrerad `priority:Must`, grupperad per epic)
