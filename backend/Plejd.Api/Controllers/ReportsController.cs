@@ -36,16 +36,44 @@ public class ReportsController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<RapportResponse>>> Lista(CancellationToken ct)
     {
+        if (!TryRollFilter(out var foretagId))
+            return Forbid();
+
+        var rapporter = await _service.ListaAsync(foretagId, ct);
+        return Ok(rapporter.Select(Map));
+    }
+
+    /// <summary>Hämtar en felrapport med tråd och utpekade produkter (US-2.4). Elektriker begränsas till eget företag (404 annars).</summary>
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<RapportDetaljResponse>> Hamta(int id, CancellationToken ct)
+    {
+        if (!TryRollFilter(out var foretagId))
+            return Forbid();
+
+        var detalj = await _service.HamtaAsync(id, foretagId, ct);
+        return Ok(MapDetalj(detalj));
+    }
+
+    /// <summary>Lägger till ett meddelande i tråden (US-2.5/US-3.3). Elektriker och support; elektrikersvar återför status till Hanteras.</summary>
+    [HttpPost("{id:int}/messages")]
+    [Authorize(Roles = $"{Roller.Elektriker},{Roller.Support}")]
+    public async Task<ActionResult<MeddelandeResponse>> SkapaMeddelande(int id, SkapaMeddelandeRequest req, CancellationToken ct)
+    {
+        var arElektriker = User.IsInRole(Roller.Elektriker);
         int? foretagId = null;
-        if (User.IsInRole(Roller.Elektriker))
+        if (arElektriker)
         {
             if (!TryGetForetagId(out var fid))
                 return Forbid();
             foretagId = fid;
         }
 
-        var rapporter = await _service.ListaAsync(foretagId, ct);
-        return Ok(rapporter.Select(Map));
+        var anvandarId = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value ?? "";
+        var meddelande = await _service.LaggTillMeddelandeAsync(id, foretagId, anvandarId, arElektriker, req.Text, ct);
+
+        var epost = User.FindFirst(JwtRegisteredClaimNames.Email)?.Value;
+        return Created($"/api/reports/{id}",
+            new MeddelandeResponse(meddelande.Id, meddelande.ForfattareId, epost, meddelande.Text, meddelande.Skapad));
     }
 
     private bool TryGetForetagId(out int foretagId)
@@ -53,6 +81,22 @@ public class ReportsController : ControllerBase
         foretagId = 0;
         var claim = User.FindFirst(PlejdClaims.Company)?.Value;
         return claim is not null && int.TryParse(claim, out foretagId);
+    }
+
+    /// <summary>
+    /// Sätter företagsfiltret utifrån rollen: elektriker → eget företag, support/kvalitet → null (alla).
+    /// Returnerar false om en elektriker saknar företags-claim (→ 403).
+    /// </summary>
+    private bool TryRollFilter(out int? foretagId)
+    {
+        foretagId = null;
+        if (!User.IsInRole(Roller.Elektriker))
+            return true;
+
+        if (!TryGetForetagId(out var fid))
+            return false;
+        foretagId = fid;
+        return true;
     }
 
     private static RapportResponse Map(Felrapport r) => new(
@@ -63,4 +107,30 @@ public class ReportsController : ControllerBase
         r.Status.ToString(),
         r.SlutkundPaverkad,
         r.Skapad);
+
+    private static RapportDetaljResponse MapDetalj(RapportDetalj d)
+    {
+        var r = d.Rapport;
+        return new RapportDetaljResponse(
+            r.Id,
+            r.InstallationId,
+            r.Installation?.Alias ?? "",
+            r.Installation?.Referensnummer ?? "",
+            r.Beskrivning,
+            r.Status.ToString(),
+            r.SlutkundPaverkad,
+            r.Utfall?.ToString(),
+            r.Skapad,
+            r.Avslutad,
+            r.Produkter.Select(p => new RapportProduktResponse(
+                p.InstallationProduktId,
+                p.InstallationProdukt?.Produkt?.Modell ?? "",
+                p.InstallationProdukt?.Firmware ?? "")).ToList(),
+            r.Meddelanden.OrderBy(m => m.Skapad).Select(m => new MeddelandeResponse(
+                m.Id,
+                m.ForfattareId,
+                d.ForfattarEpost.GetValueOrDefault(m.ForfattareId),
+                m.Text,
+                m.Skapad)).ToList());
+    }
 }
