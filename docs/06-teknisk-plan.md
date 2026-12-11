@@ -63,6 +63,8 @@ erDiagram
         int Id
         string Modell
         string Artikelnummer
+        bool Flaggad "kvalitet, UC9"
+        string FlaggNotering "null"
     }
     INSTALLATIONPRODUKT {
         int Id
@@ -76,10 +78,10 @@ erDiagram
         string Beskrivning
         string Status "Ny/Hanteras/VantarPaElektriker/Avslutad"
         bool SlutkundPaverkad
-        string Utfall "LostPaDistans/AterbesokKravdes, null tills avslutad"
+        string Utfall "LostPaDistans/Produktbyte/AterbesokKravdes, null tills avslutad"
         bool ElektrikerAkteAndaUt
         datetime Skapad
-        datetime Avslutad
+        datetime Avslutad "null tills avslutad; styr 30-dagars ateroppning"
     }
     RAPPORTPRODUKT {
         int Id
@@ -97,8 +99,9 @@ erDiagram
 
 **Noteringar:**
 - **Elektriker** tillhör ett **företag**; support och kvalitet gör det inte (de ser alla). Därför är `ForetagId` på användaren tomt för dem.
-- **Produkt** är en katalog man väljer ur. **Firmware** sätts per installation (i `INSTALLATIONPRODUKT`), eftersom samma modell kan ha olika firmware i olika installationer.
-- En **felrapport** gäller en eller flera av installationens produkter (`RAPPORTPRODUKT`). Kvalitetsstatistiken aggregerar dessa per produkt.
+- **Produkt** är en katalog man väljer ur. **Firmware** sätts per installation (i `INSTALLATIONPRODUKT`), eftersom samma modell kan ha olika firmware i olika installationer. Kvalitet kan **flagga** en produkt (`Flaggad` + `FlaggNotering`, UC9).
+- En **felrapport** knyts till den/de produkter felet gäller via `RAPPORTPRODUKT`. **Produkten pekas ut av support** under hanteringen (UC3) – elektrikern anger den inte vid rapport. Kvalitetsstatistiken aggregerar per produkt.
+- **Återöppning:** ett **Avslutat** ärende kan gå tillbaka till **Hanteras** inom **30 dagar** (räknat från `Avslutad`); därefter är det låst. Utfallet nollställs vid återöppning och sätts på nytt vid nästa avslut.
 - **RAPPORTMEDDELANDE** bär frågan/svaret i flödet *Väntar på elektriker* (UC3 / US-2.5, US-3.3).
 
 ## 4. Statusflöde för en felrapport
@@ -110,10 +113,11 @@ stateDiagram-v2
     Hanteras --> VantarPaElektriker
     VantarPaElektriker --> Hanteras
     Hanteras --> Avslutad
+    Avslutad --> Hanteras : återöppna ≤ 30 dgr (UC8)
     Avslutad --> [*]
 ```
 
-Vid **Avslutad** sätter support ett **utfall**. "Löst på distans" = undvikt återbesök.
+Vid **Avslutad** sätter support ett **utfall** (Löst på distans / Produktbyte / Återbesök krävdes). "Löst på distans" = undvikt återbesök. Ett avslutat ärende kan **återöppnas inom 30 dagar** (UC8).
 
 ## 5. Roller och behörighet
 
@@ -137,9 +141,12 @@ Vad varje roll får göra och vilken data den ser. Allt som inte är tillåtet g
 | Se felrapporter (US-2.3/US-3.1) | ✅ **bara eget företag** | ✅ alla | ✅ alla |
 | Svara i tråd (US-2.5/US-3.3) | ✅ eget företag | ✅ alla | ❌ |
 | Ändra status (US-3.2) | ❌ | ✅ | ❌ |
-| Avsluta + sätta utfall (US-3.4) | ❌ | ✅ | ❌ |
+| Peka ut produkt på rapport (US-3.5) | ❌ | ✅ | ❌ |
+| Avsluta + sätta utfall, inkl. Produktbyte (US-3.4) | ❌ | ✅ | ❌ |
+| Återöppna avslutad rapport ≤30 dgr (US-3.6) | ❌ | ✅ | ❌ |
 | Flagga "åkte ändå ut" (US-2.6) | ✅ egen rapport, ≤7 dgr | ❌ | ❌ |
-| Se statistik (US-4.1/US-4.2) | ❌ | ❌ | ✅ alla |
+| Se statistik, modell + firmware (US-4.1/US-4.2) | ❌ | ❌ | ✅ alla |
+| Flagga produkt (US-4.3) | ❌ | ❌ | ✅ |
 
 **Dataavgränsning:** elektrikerns alla frågor filtreras på `company`-claimet. En elektriker som begär
 en annan firmas rapport får 404 (MB-1); manipulerat företags-id i body ignoreras (MB-2).
@@ -160,10 +167,12 @@ Elektrikerns flagga (US-2.6) kan sättas inom 7 dagar och drar då bort rapporte
 **Mätvärde 2 – Återkommande produkter** (US-4.1)
 ```
 återkommande produkter (period) =
-    antal felrapporter grupperat per produkt (modell)
+    antal felrapporter grupperat per produkt (modell + firmware)
     (sorterat fallande)
 ```
-Visar kvalitetsavdelningen vilka produkter som oftast förekommer i felrapporter.
+Produkten är den **support pekat ut** (UC3), vilket ger renare data än om elektrikern gissat. Visar
+kvalitetsavdelningen vilka produkter (modell/firmware) som oftast förekommer i felrapporter; kvalitet kan
+**flagga** en produkt (US-4.3) så att den lyfts.
 
 ## 7. API (översikt)
 
@@ -177,10 +186,13 @@ Visar kvalitetsavdelningen vilka produkter som oftast förekommer i felrapporter
 | `GET /api/reports/{id}` | US-2.4, US-3.2 | enligt behörighet |
 | `POST /api/reports/{id}/messages` | US-2.5, US-3.3 | Elektriker · Support |
 | `PATCH /api/reports/{id}/status` | US-3.2 | Support |
-| `POST /api/reports/{id}/close` | US-3.4 | Support |
+| `PATCH /api/reports/{id}/product` | US-3.5 | Support (pekar ut produkt) |
+| `POST /api/reports/{id}/close` | US-3.4 | Support (utfall inkl. Produktbyte) |
+| `POST /api/reports/{id}/reopen` | US-3.6 | Support (≤30 dgr) |
 | `POST /api/reports/{id}/still-visited` | US-2.6 | Elektriker (inom 7 dgr) |
-| `GET /api/stats/products` | US-4.1 | Kvalitet |
+| `GET /api/stats/products` | US-4.1 | Kvalitet (modell + firmware) |
 | `GET /api/stats/saved-visits` | US-4.2 | Kvalitet |
+| `POST /api/products/{id}/flag` | US-4.3 | Kvalitet |
 
 ## 8. Säkerhet och hemligheter
 
