@@ -9,6 +9,9 @@ public record NyRapport(int InstallationId, string Beskrivning, bool SlutkundPav
 public interface IFelrapportService
 {
     Task<Felrapport> SkapaAsync(int foretagId, string anvandarId, NyRapport input, CancellationToken ct);
+
+    /// <summary>Listar felrapporter. <paramref name="foretagId"/> null = alla företag (support/kvalitet).</summary>
+    Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, CancellationToken ct);
 }
 
 /// <summary>
@@ -44,5 +47,16 @@ public class FelrapportService : IFelrapportService
 
         rapport.Installation = installation;   // för alias i svaret
         return rapport;
+    }
+
+    public async Task<IReadOnlyList<Felrapport>> ListaAsync(int? foretagId, CancellationToken ct)
+    {
+        var q = _db.Felrapporter.Include(r => r.Installation).AsQueryable();
+
+        // Elektriker ser bara sitt eget företag (MB-1). Support/kvalitet (null) ser alla.
+        if (foretagId is int fid)
+            q = q.Where(r => r.Installation.ForetagId == fid);
+
+        return await q.OrderByDescending(r => r.Skapad).ToListAsync(ct);
     }
 }
