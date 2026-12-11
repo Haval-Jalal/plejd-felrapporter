@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Plejd Felrapportering</title>
-<meta name="claude:search" content="Klickbar prototyp för ett felrapporteringssystem i ett skolprojekt (fiktivt Plejd-case). Elektriker rapporterar fel på installationer, support hanterar ärenden och sätter utfall, kvalitet ser statistik över sparade återbesök och återkommande produkter. En wireframe-liknande demo där man byter roll och klickar mellan skärmar: inloggning, rapportlista, formulär, supportkö och statistik.">
+<meta name="claude:search" content="Klickbar prototyp för ett felrapporteringssystem i ett skolprojekt (fiktivt Plejd-case). Elektriker rapporterar fel på en installation (utan att välja produkt), support pekar ut felande produkt och sätter utfall, kvalitet ser statistik över sparade återbesök och återkommande produkter. En wireframe-liknande demo där man byter roll och klickar mellan skärmar: inloggning, rapportlista, formulär, supportkö och statistik.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -179,7 +179,7 @@ textarea{min-height:90px;resize:vertical}
       </div>
     </div>
     <div class="list">
-      <button class="item" data-go="el-detail"><span class="id">#1042</span><span class="main"><b>Villa Ekbacken</b><div class="meta">DIM-02 <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
+      <button class="item" data-go="el-detail"><span class="id">#1042</span><span class="main"><b>Villa Ekbacken</b><div class="meta">Produkt ej utpekad än <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
       <button class="item" data-go="el-detail"><span class="id">#1039</span><span class="main"><b>BRF Sjövik</b><div class="meta">RELE-01</div></span><span class="pill hanteras">Hanteras</span></button>
       <button class="item" data-go="el-detail"><span class="id">#1030</span><span class="main"><b>Villa Ek</b><div class="meta">DIM-02</div></span><span class="pill wait">Väntar på dig</span></button>
       <button class="item" data-go="el-detail"><span class="id">#1021</span><span class="main"><b>Kontor Nord</b><div class="meta">MOT-01</div></span><span class="pill klar">Avslutad</span></button>
@@ -216,10 +216,8 @@ textarea{min-height:90px;resize:vertical}
       <form onsubmit="event.preventDefault();toast('Rapport skapad · status Ny');go('el-list')" style="margin-top:14px">
         <div class="field"><label for="inst">Installation</label>
           <select id="inst"><option>Villa Ekbacken (REF-8842)</option><option>BRF Sjövik (REF-8801)</option><option>Kontor Nord (REF-8750)</option></select></div>
-        <div class="field"><label>Berörda produkter</label>
-          <label class="check" style="margin-bottom:6px"><input type="checkbox" checked> DIM-02 (fw 1.4.2)</label>
-          <label class="check"><input type="checkbox"> RELE-01 (fw 2.0.0)</label></div>
-        <div class="field"><label for="desc">Felbeskrivning</label><textarea id="desc">Dimmern slår ifrån efter någon minut och måste återställas manuellt.</textarea></div>
+        <div class="field"><label for="desc">Felbeskrivning</label><textarea id="desc">Dimmern slår ifrån efter någon minut och måste återställas manuellt.</textarea>
+          <p class="note">Du väljer ingen produkt – supporten pekar ut vilken produkt som felar när ärendet hanteras.</p></div>
         <div class="field"><label class="check"><input type="checkbox" checked> Slutkund påverkad</label></div>
         <div class="btn-row"><button type="button" class="btn sub" data-go="el-list">Avbryt</button><button class="btn" type="submit">Skicka</button></div>
       </form>
@@ -251,10 +249,10 @@ textarea{min-height:90px;resize:vertical}
   <section class="screen" data-screen="sup-queue">
     <div class="row-head"><div><div class="eyebrow">Support</div><h2>Öppna ärenden</h2><div class="sub">Äldsta öppna först · alla företag</div></div></div>
     <div class="list">
-      <button class="item" data-go="sup-detail"><span class="id">#1030</span><span class="main"><b>Elbolaget AB</b><div class="meta">DIM-02 · 8 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill wait">Väntar</span></button>
-      <button class="item" data-go="sup-detail"><span class="id">#1041</span><span class="main"><b>El &amp; VVS</b><div class="meta">RELE-01 · 6 dgr</div></span><span class="pill hanteras">Hanteras</span></button>
-      <button class="item" data-go="sup-detail"><span class="id">#1050</span><span class="main"><b>Elbolaget AB</b><div class="meta">MOT-01 · 5 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
-      <button class="item" data-go="sup-detail"><span class="id">#1058</span><span class="main"><b>Kraftkonsult</b><div class="meta">DIM-02 · 2 dgr</div></span><span class="pill ny">Ny</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1030</span><span class="main"><b>Elbolaget AB</b><div class="meta">Villa Ek · 8 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill wait">Väntar</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1041</span><span class="main"><b>El &amp; VVS</b><div class="meta">BRF Lund · 6 dgr</div></span><span class="pill hanteras">Hanteras</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1050</span><span class="main"><b>Elbolaget AB</b><div class="meta">Villa Nord · 5 dgr <span class="chip-crit">Slutkund påverkad</span></div></span><span class="pill ny">Ny</span></button>
+      <button class="item" data-go="sup-detail"><span class="id">#1058</span><span class="main"><b>Kraftkonsult</b><div class="meta">Kontor Väst · 2 dgr</div></span><span class="pill ny">Ny</span></button>
     </div>
   </section>
 
@@ -265,10 +263,18 @@ textarea{min-height:90px;resize:vertical}
       <div class="row-head"><h2>Rapport #1050 · Villa Nord</h2><span class="pill ny">Ny</span></div>
       <dl class="kv">
         <dt>Företag</dt><dd>Elbolaget AB</dd>
-        <dt>Produkt</dt><dd>MOT-01 (fw 1.1.0)</dd>
+        <dt>Installation</dt><dd>Villa Nord (REF-8750)</dd>
         <dt>Slutkund påverkad</dt><dd>Ja</dd>
         <dt>Beskrivning</dt><dd>Motorn för solskyddet svarar inte på kommandon.</dd>
       </dl>
+      <div class="field"><label for="prod">Felande produkt – pekas ut av support</label>
+        <select id="prod" onchange="toast(this.value?'Felande produkt: '+this.value:'Ingen produkt utpekad')">
+          <option value="">— välj produkt i installationen —</option>
+          <option>MOT-01 (fw 1.1.0)</option>
+          <option>DIM-02 (fw 1.4.2)</option>
+          <option>PWR-01 (fw 2.0.0)</option>
+        </select>
+        <p class="note">Elektrikern rapporterar på installationen; supporten avgör vilken produkt som felar.</p></div>
       <div class="field"><label for="st">Status</label>
         <select id="st" onchange="toast('Status: '+this.value)"><option>Ny</option><option>Hanteras</option><option>Väntar på elektriker</option></select></div>
       <div class="field"><label for="m">Meddelande till elektriker</label>
@@ -277,8 +283,10 @@ textarea{min-height:90px;resize:vertical}
         <label style="font-weight:600;font-size:13px;display:block;margin-bottom:8px">Avsluta ärende – utfall</label>
         <div class="btn-row">
           <button class="btn" onclick="toast('Avslutad · Löst på distans (undvikt återbesök)')">Löst på distans</button>
+          <button class="btn sub" onclick="toast('Avslutad · Produktbyte')">Produktbyte</button>
           <button class="btn sub" onclick="toast('Avslutad · Återbesök krävdes')">Återbesök krävdes</button>
         </div>
+        <p class="note">Produktbyte kräver att en felande produkt pekats ut.</p>
       </div>
     </div>
   </section>
