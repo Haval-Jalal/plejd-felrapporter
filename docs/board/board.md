@@ -50,9 +50,21 @@ Varje epic är ett issue (`epic`-label) som grupperar sina user stories. Story-i
 ### Missbruksberättelser (`security`)
 MB-1…MB-9 i [docs/04-user-stories.md](../04-user-stories.md) – varje med "nekas när"-kriterium.
 
-## Skärmdumpar att lägga i den här mappen
+## Skärmdumpar av Project-vyerna
 
-- [ ] `board.png` – Board-vyn (kolumner Todo / In progress / Done)
-- [ ] `tabell-per-epic.png` – Table-vy grupperad på epic
-- [ ] `roadmap.png` – Roadmap/tidslinje med milestones
-- [ ] `must.png` – filtrerad vy som bara visar Must-stories
+Projektet använder custom fields **Status**, **Priority (MoSCoW)**, **Korttyp** och **Epic**, samt
+inbyggd **Milestone** (Del A / Del B).
+
+### Board-vy (Status: Todo / In Progress / Done)
+![Board-vy](board.png)
+
+### Tabell-vy (alla kort med status)
+![Tabell-vy](table.png)
+
+### Roadmap-vy (tidslinje)
+![Roadmap-vy](roadmap.png)
+
+- [x] `board.png` – Board-vyn
+- [x] `table.png` – Tabell-vyn
+- [x] `roadmap.png` – Roadmap-vyn
+- [ ] `must.png` – filtrerad vy som bara visar Must-stories *(valfri, för VG)*
