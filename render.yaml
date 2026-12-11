@@ -1,0 +1,29 @@
+# Render Blueprint – driftsätter API + PostgreSQL (infrastruktur som kod, inga hemligheter i repot).
+# Jwt-nyckeln genereras av Render; databas-anslutningen injiceras från den hanterade databasen.
+services:
+  - type: web
+    name: plejd-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: Database__Provider
+        value: Postgres
+      - key: ConnectionStrings__Default
+        fromDatabase:
+          name: plejd-db
+          property: connectionString
+      - key: Jwt__Issuer
+        value: plejd-felrapporter
+      - key: Jwt__Audience
+        value: plejd-felrapporter
+      - key: Jwt__Key
+        generateValue: true
+      - key: Seed__DemoPassword
+        value: Test1234!
+
+databases:
+  - name: plejd-db
+    plan: free

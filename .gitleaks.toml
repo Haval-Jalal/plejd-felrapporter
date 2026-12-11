@@ -1,0 +1,12 @@
+# Bygger på gitleaks standardregler och tillåter endast de avsiktligt publika demo-uppgifterna.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Avsiktliga publika demo-uppgifter (dokumenterade i README, används endast för seed av demokonton)."
+regexes = [
+  '''Test1234!''',
+]
+paths = [
+  '''\.env\.example''',
+]
