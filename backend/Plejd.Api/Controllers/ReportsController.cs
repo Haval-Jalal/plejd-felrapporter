@@ -32,6 +32,22 @@ public class ReportsController : ControllerBase
         return Created($"/api/reports/{rapport.Id}", Map(rapport));
     }
 
+    /// <summary>Listar felrapporter (US-2.3/US-3.1). Elektriker ser bara eget företag; support/kvalitet ser alla.</summary>
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<RapportResponse>>> Lista(CancellationToken ct)
+    {
+        int? foretagId = null;
+        if (User.IsInRole(Roller.Elektriker))
+        {
+            if (!TryGetForetagId(out var fid))
+                return Forbid();
+            foretagId = fid;
+        }
+
+        var rapporter = await _service.ListaAsync(foretagId, ct);
+        return Ok(rapporter.Select(Map));
+    }
+
     private bool TryGetForetagId(out int foretagId)
     {
         foretagId = 0;
