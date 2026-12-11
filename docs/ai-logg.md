@@ -37,6 +37,20 @@ vad AI hjälpt till med, och vad jag själv har bestämt och ansvarar för.
 - **Personas och företagstext:** bygger på kundsvaren och offentliga källor om Plejd; jag valde vilka tre personas som var relevanta (en per roll).
 - **Behörighetsmatrisen:** jag gick igenom varje rad så att den stämmer med kundens svar på fråga 1–3 (elektriker ser bara sitt företag).
 
+## Förtydliganden efter en extra genomläsning av kundtråden
+
+När jag gick igenom kundtråden en gång till inför Del B upptäckte jag att jag tolkat några detaljer fel.
+Jag rättade dem själv och använde sedan AI för att skriva om dokumenten utifrån min tolkning:
+
+- **Support pekar ut produkten**, inte elektrikern – elektrikern vet ofta inte vilken enhet som felar.
+  Påverkade UC2/UC3, US-2.2/US-3.5, datamodellen (RapportProdukt sätts av support) och behörighetsmatrisen.
+- **Avslutat ärende kan återöppnas inom 30 dagar** om samma fel kommer tillbaka – ny statusövergång
+  (Avslutad → Hanteras), UC8, US-3.6.
+- **Utfallet "Produktbyte"** utöver "Löst på distans" och "Återbesök krävdes" – UC4, US-3.4, datamodellen.
+- **Kvalitet ser modell + firmware** per felrapport och kan **flagga en produkt** – UC6/UC9, US-4.3.
+
+Jag kan förklara *varför* varje ändring gjordes – det är besluten, inte formuleringarna, som är poängen.
+
 ## Kritiskt förhållningssätt
 
 - AI-förslag togs inte rakt av – jag stämde av dem mot kundsvaren och ändrade där det behövdes.
