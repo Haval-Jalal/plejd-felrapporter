@@ -4,6 +4,11 @@ obj/
 *.user
 appsettings.*.local.json
 
+# Lokal SQLite-databas (skapas vid körning)
+*.db
+*.db-shm
+*.db-wal
+
 # Secrets – ska aldrig i repot
 *.env
 secrets.json

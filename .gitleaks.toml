@@ -1,0 +1,13 @@
+# Bygger på gitleaks standardregler och tillåter endast de avsiktligt publika demo-uppgifterna.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Avsiktliga publika demo-uppgifter och påhittade testnycklar (ingen riktig hemlighet)."
+regexes = [
+  '''Test1234!''',
+  '''test-signing-key-minst-32-tecken-0123456789''',
+]
+paths = [
+  '''\.env\.example''',
+]

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Plejd.Api/Plejd.Api.csproj" />
+  <Project Path="Plejd.Domain/Plejd.Domain.csproj" />
+  <Project Path="Plejd.Infrastructure/Plejd.Infrastructure.csproj" />
+  <Project Path="Plejd.Tests/Plejd.Tests.csproj" />
+</Solution>
