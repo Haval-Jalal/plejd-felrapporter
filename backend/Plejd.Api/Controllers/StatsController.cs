@@ -23,4 +23,12 @@ public class StatsController : ControllerBase
         var rader = await _service.ProdukterAsync(ct);
         return Ok(rader.Select(r => new ProduktStatistikResponse(r.Modell, r.Firmware, r.Antal)));
     }
+
+    /// <summary>Sparade återbesök: antal ärenden lösta på distans (US-4.2, Mätvärde 1).</summary>
+    [HttpGet("saved-visits")]
+    public async Task<ActionResult<SparadeAterbesokResponse>> SparadeAterbesok(CancellationToken ct)
+    {
+        var antal = await _service.SparadeAterbesokAsync(ct);
+        return Ok(new SparadeAterbesokResponse(antal));
+    }
 }
