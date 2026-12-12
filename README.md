@@ -43,6 +43,13 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/ai-logg.md](docs/ai-logg.md) | Hur AI-verktyg använts och vad som ändrades |
 | [docs/board/](docs/board/) | Skärmdumpar/export av GitHub Project-vyerna |
 
+## Kod (Del B)
+
+| Del | Teknik | Kom igång |
+|-----|--------|-----------|
+| [backend/](backend/) | ASP.NET Core Web API (.NET 10), EF Core, Identity + JWT | [backend/README.md](backend/README.md) |
+| [frontend/](frontend/) | React 19 + TypeScript (Vite) | [frontend/README.md](frontend/README.md) |
+
 ## Länkar
 
 - **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8
