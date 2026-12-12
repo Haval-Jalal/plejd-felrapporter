@@ -1,0 +1,68 @@
+// Ruttning. Inloggade vyer ligger bakom ProtectedRoute med rätt roll och delar Layout.
+
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { useAuth } from './auth/useAuth';
+import { startvagForRoll } from './routes/startvag';
+import { ProtectedRoute } from './routes/ProtectedRoute';
+import { Layout } from './components/Layout';
+import { LoginPage } from './pages/LoginPage';
+import { ElektrikerStart } from './pages/elektriker/ElektrikerStart';
+import { SupportStart } from './pages/support/SupportStart';
+import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
+
+export function App() {
+  const { anvandare, laddar } = useAuth();
+
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route
+        path="/elektriker"
+        element={
+          <ProtectedRoute roller={['Elektriker']}>
+            <Layout>
+              <ElektrikerStart />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/support"
+        element={
+          <ProtectedRoute roller={['Support']}>
+            <Layout>
+              <SupportStart />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/kvalitet"
+        element={
+          <ProtectedRoute roller={['Kvalitet']}>
+            <Layout>
+              <KvalitetStart />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* "/" → rätt startvy för inloggad roll, annars login. */}
+      <Route
+        path="*"
+        element={
+          laddar ? (
+            <p className="status">Laddar…</p>
+          ) : anvandare ? (
+            <Navigate to={startvagForRoll(anvandare.roll)} replace />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+    </Routes>
+  );
+}

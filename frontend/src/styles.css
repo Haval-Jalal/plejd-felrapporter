@@ -1,0 +1,160 @@
+/* Enkel egen stil som matchar prototypens rena, ljusa uttryck. */
+
+:root {
+  --bla: #1f6feb;
+  --bla-mork: #1a5fd0;
+  --text: #1c2128;
+  --text-svag: #656d76;
+  --ram: #d0d7de;
+  --bg: #f6f8fa;
+  --vit: #ffffff;
+  --rod: #cf222e;
+  --radie: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  min-height: 100vh;
+}
+
+/* Topprad */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--vit);
+  border-bottom: 1px solid var(--ram);
+}
+
+.topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar__roll {
+  font-weight: 600;
+}
+
+.topbar__epost {
+  color: var(--text-svag);
+  font-size: 0.9rem;
+}
+
+.innehall {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Knappar */
+.btn {
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: var(--vit);
+}
+
+.btn--primar {
+  background: var(--bla);
+  border-color: var(--bla);
+  color: var(--vit);
+  width: 100%;
+}
+
+.btn--primar:hover:not(:disabled) {
+  background: var(--bla-mork);
+}
+
+.btn--primar:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn--sekundar:hover {
+  background: var(--bg);
+}
+
+/* Formulärfält */
+.falt {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.falt > span {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.falt input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  font-size: 1rem;
+}
+
+/* Login */
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login__kort {
+  width: 100%;
+  max-width: 360px;
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 2rem;
+}
+
+.login__titel {
+  text-align: center;
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.login__undertitel {
+  text-align: center;
+  margin: 0.25rem 0 1.5rem;
+  color: var(--text-svag);
+}
+
+.felruta {
+  background: #ffebe9;
+  border: 1px solid #ffc1bc;
+  color: var(--rod);
+  border-radius: var(--radie);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
+
+.status {
+  color: var(--text-svag);
+}
+
+/* Platshållare */
+.platshallare__stories {
+  color: var(--text-svag);
+  line-height: 1.8;
+}

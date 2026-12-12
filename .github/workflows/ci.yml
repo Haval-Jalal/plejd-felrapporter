@@ -25,6 +25,27 @@ jobs:
       - name: Testa
         run: dotnet test backend/Plejd.slnx -c Release --no-build --verbosity normal
 
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sätt upp Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installera
+        run: npm ci
+
+      - name: Bygg (typkoll + bundle)
+        run: npm run build
+
   secrets-scan:
     runs-on: ubuntu-latest
     steps:
