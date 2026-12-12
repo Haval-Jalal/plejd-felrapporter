@@ -1,0 +1,90 @@
+// TypeScript-speglingar av API:ts DTO:er (backend/Plejd.Api/Dtos). Håll i synk med backend.
+
+export type Roll = 'Elektriker' | 'Support' | 'Kvalitet';
+
+export type FelStatus = 'Ny' | 'Hanteras' | 'VantarPaElektriker' | 'Avslutad';
+
+export type Utfall = 'LostPaDistans' | 'Produktbyte' | 'AterbesokKravdes';
+
+// Speglar MeResponse (GET /api/me).
+export interface InloggadAnvandare {
+  userId: string;
+  email: string;
+  role: Roll;
+  companyId: number | null;
+}
+
+// Speglar LoginResponse (POST /api/auth/login).
+export interface LoginSvar {
+  token: string;
+  expiresUtc: string;
+  role: Roll;
+  email: string;
+  companyId: number | null;
+}
+
+export interface InstallationProdukt {
+  id: number;
+  produktId: number;
+  modell: string;
+  firmware: string;
+}
+
+export interface Installation {
+  id: number;
+  alias: string;
+  referensnummer: string;
+  byggnadstyp: string;
+  ungefarligYta: number;
+  foretagId: number;
+  produkter: InstallationProdukt[];
+}
+
+export interface Rapport {
+  id: number;
+  installationId: number;
+  installationAlias: string;
+  beskrivning: string;
+  status: FelStatus;
+  slutkundPaverkad: boolean;
+  skapad: string;
+}
+
+export interface RapportProdukt {
+  installationProduktId: number;
+  modell: string;
+  firmware: string;
+}
+
+export interface Meddelande {
+  id: number;
+  forfattareId: string;
+  forfattareEpost: string | null;
+  text: string;
+  skapad: string;
+}
+
+export interface RapportDetalj {
+  id: number;
+  installationId: number;
+  installationAlias: string;
+  referensnummer: string;
+  beskrivning: string;
+  status: FelStatus;
+  slutkundPaverkad: boolean;
+  utfall: Utfall | null;
+  skapad: string;
+  avslutad: string | null;
+  produkter: RapportProdukt[];
+  meddelanden: Meddelande[];
+}
+
+export interface ProduktStatistik {
+  modell: string;
+  firmware: string;
+  antal: number;
+}
+
+export interface SparadeAterbesok {
+  antal: number;
+}
