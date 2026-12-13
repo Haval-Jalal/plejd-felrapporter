@@ -223,6 +223,20 @@ a.btn--primar {
   border-bottom: none;
 }
 
+.tabell__rad--klickbar {
+  cursor: pointer;
+}
+
+.tabell__rad--klickbar:hover td,
+.tabell__rad--klickbar:focus-visible td {
+  background: var(--bg);
+}
+
+.tabell__rad--klickbar:focus-visible {
+  outline: 2px solid var(--bla);
+  outline-offset: -2px;
+}
+
 /* Statusbadge */
 .badge {
   display: inline-block;
@@ -325,4 +339,93 @@ a.btn--primar {
 
 .formular__knappar {
   margin-top: 1rem;
+}
+
+/* Rapportdetalj */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.meta div {
+  margin: 0;
+}
+
+.meta dt {
+  font-size: 0.8rem;
+  color: var(--text-svag);
+  margin-bottom: 0.2rem;
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.beskrivning {
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 0.75rem 1rem;
+  white-space: pre-wrap;
+}
+
+.produktlista {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.8;
+}
+
+/* Meddelandetråd */
+.trad {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.trad__inlagg {
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 0.75rem 1rem;
+}
+
+.trad__huvud {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.trad__forfattare {
+  font-weight: 600;
+}
+
+.trad__tid {
+  color: var(--text-svag);
+}
+
+.trad__text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.svarsform {
+  max-width: 560px;
+}
+
+.svarsform textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
 }
