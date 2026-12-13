@@ -189,10 +189,57 @@ a.btn--primar {
   color: var(--text-svag);
 }
 
-/* Platshållare */
-.platshallare__stories {
+/* Nyckeltal (KPI) */
+.nyckeltal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 1.5rem;
+  max-width: 420px;
+}
+
+.nyckeltal__varde {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bla);
+}
+
+.nyckeltal__etikett {
+  font-weight: 600;
+}
+
+.nyckeltal__not {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
   color: var(--text-svag);
-  line-height: 1.8;
+}
+
+/* Stapel i statistiktabell */
+.stapel {
+  display: flex;
+  align-items: center;
+  min-width: 140px;
+  height: 1.4rem;
+}
+
+.stapel__fyllnad {
+  height: 100%;
+  background: #ddf4ff;
+  border: 1px solid #b6e3ff;
+  border-radius: 4px;
+  min-width: 2px;
+}
+
+.stapel__tal {
+  margin-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 /* Statusfilter (chips) */
