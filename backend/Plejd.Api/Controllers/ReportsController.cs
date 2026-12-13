@@ -172,6 +172,9 @@ public class ReportsController : ControllerBase
                 p.InstallationProduktId,
                 p.InstallationProdukt?.Produkt?.Modell ?? "",
                 p.InstallationProdukt?.Firmware ?? "")).ToList(),
+            r.Installation?.Produkter
+                .Select(ip => new RapportProduktResponse(ip.Id, ip.Produkt?.Modell ?? "", ip.Firmware))
+                .ToList() ?? new List<RapportProduktResponse>(),
             r.Meddelanden.OrderBy(m => m.Skapad).Select(m => new MeddelandeResponse(
                 m.Id,
                 m.ForfattareId,
