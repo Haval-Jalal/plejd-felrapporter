@@ -1,13 +1,14 @@
 // Elektrikerns rapportlista (US-2.3): hela företagets rapporter med status och ålder.
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { listaRapporter } from '../../api/rapporter';
 import type { Rapport } from '../../api/types';
 import { ApiError } from '../../api/client';
 import { alder, statusEtikett } from '../../lib/format';
 
 export function RapportListaPage() {
+  const navigate = useNavigate();
   const [rapporter, setRapporter] = useState<Rapport[] | null>(null);
   const [fel, setFel] = useState<string | null>(null);
 
@@ -63,8 +64,21 @@ export function RapportListaPage() {
             </tr>
           </thead>
           <tbody>
-            {rapporter.map((r) => (
-              <tr key={r.id}>
+            {rapporter.map((r) => {
+              const oppna = () => navigate(`/elektriker/rapporter/${r.id}`);
+              return (
+              <tr
+                key={r.id}
+                className="tabell__rad--klickbar"
+                onClick={oppna}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    oppna();
+                  }
+                }}
+              >
                 <td>{r.id}</td>
                 <td>{r.installationAlias}</td>
                 <td>
@@ -75,7 +89,8 @@ export function RapportListaPage() {
                 <td>{r.slutkundPaverkad ? '⚠ Påverkad' : '–'}</td>
                 <td>{alder(r.skapad)}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       )}

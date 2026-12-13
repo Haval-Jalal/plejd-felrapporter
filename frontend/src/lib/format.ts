@@ -1,6 +1,6 @@
 // Små formatteringshjälpare för vyerna.
 
-import type { FelStatus } from '../api/types';
+import type { FelStatus, Utfall } from '../api/types';
 
 /** Ålder i hela dagar sedan ett ISO-datum, t.ex. "idag", "1 dag", "4 dgr". */
 export function alder(isoDatum: string): string {
@@ -21,5 +21,27 @@ export function statusEtikett(status: FelStatus, forElektriker = false): string 
       return forElektriker ? 'Väntar på dig' : 'Väntar på elektriker';
     case 'Avslutad':
       return 'Avslutad';
+  }
+}
+
+/** Datum och tid för ett meddelande, t.ex. "2026-12-13 14:05". */
+export function tidpunkt(isoDatum: string): string {
+  const d = new Date(isoDatum);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ` +
+    `${pad(d.getHours())}:${pad(d.getMinutes())}`
+  );
+}
+
+/** Läsbar etikett för utfall (US-3.4). */
+export function utfallEtikett(utfall: Utfall): string {
+  switch (utfall) {
+    case 'LostPaDistans':
+      return 'Löst på distans';
+    case 'Produktbyte':
+      return 'Produktbyte';
+    case 'AterbesokKravdes':
+      return 'Återbesök krävdes';
   }
 }
