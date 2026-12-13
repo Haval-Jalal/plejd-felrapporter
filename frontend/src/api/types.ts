@@ -103,6 +103,8 @@ export interface RapportDetalj {
   skapad: string;
   avslutad: string | null;
   produkter: RapportProdukt[];
+  // Installationens produkter som support kan peka ut som felande (US-3.5).
+  installationProdukter: RapportProdukt[];
   meddelanden: Meddelande[];
 }
 
