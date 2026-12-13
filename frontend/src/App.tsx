@@ -12,7 +12,7 @@ import { RapporteraFelPage } from './pages/elektriker/RapporteraFelPage';
 import { RapportDetaljPage } from './pages/elektriker/RapportDetaljPage';
 import { SupportKoPage } from './pages/support/SupportKoPage';
 import { SupportArendePage } from './pages/support/SupportArendePage';
-import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
+import { KvalitetStatistikPage } from './pages/kvalitet/KvalitetStatistikPage';
 
 export function App() {
   const { anvandare, laddar } = useAuth();
@@ -92,7 +92,7 @@ export function App() {
         element={
           <ProtectedRoute roller={['Kvalitet']}>
             <Layout>
-              <KvalitetStart />
+              <KvalitetStatistikPage />
             </Layout>
           </ProtectedRoute>
         }
