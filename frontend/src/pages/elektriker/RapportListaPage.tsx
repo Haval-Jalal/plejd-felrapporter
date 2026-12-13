@@ -1,6 +1,7 @@
 // Elektrikerns rapportlista (US-2.3): hela företagets rapporter med status och ålder.
 
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { listaRapporter } from '../../api/rapporter';
 import type { Rapport } from '../../api/types';
 import { ApiError } from '../../api/client';
@@ -29,7 +30,12 @@ export function RapportListaPage() {
 
   return (
     <section>
-      <h1>Rapporter</h1>
+      <div className="sidhuvud">
+        <h1>Rapporter</h1>
+        <Link to="/elektriker/installationer/ny" className="btn btn--primar">
+          + Ny installation
+        </Link>
+      </div>
       <p className="status">Hela företagets felrapporter.</p>
 
       {fel && <p className="felruta" role="alert">{fel}</p>}

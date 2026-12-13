@@ -7,6 +7,7 @@ import { ProtectedRoute } from './routes/ProtectedRoute';
 import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { RapportListaPage } from './pages/elektriker/RapportListaPage';
+import { RegistreraInstallationPage } from './pages/elektriker/RegistreraInstallationPage';
 import { SupportStart } from './pages/support/SupportStart';
 import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
 
@@ -23,6 +24,17 @@ export function App() {
           <ProtectedRoute roller={['Elektriker']}>
             <Layout>
               <RapportListaPage />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/elektriker/installationer/ny"
+        element={
+          <ProtectedRoute roller={['Elektriker']}>
+            <Layout>
+              <RegistreraInstallationPage />
             </Layout>
           </ProtectedRoute>
         }

@@ -60,19 +60,26 @@ body {
 
 /* Knappar */
 .btn {
+  display: inline-block;
   border: 1px solid var(--ram);
   border-radius: var(--radie);
   padding: 0.5rem 1rem;
   font-size: 0.95rem;
+  line-height: 1.2;
   cursor: pointer;
   background: var(--vit);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.btn--primar {
+  color: var(--vit);
 }
 
 .btn--primar {
   background: var(--bla);
   border-color: var(--bla);
   color: var(--vit);
-  width: 100%;
 }
 
 .btn--primar:hover:not(:disabled) {
@@ -82,6 +89,11 @@ body {
 .btn--primar:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+/* Login-knappen fyller kortets bredd. */
+.login__kort .btn--primar {
+  width: 100%;
 }
 
 .btn--sekundar:hover {
@@ -220,4 +232,68 @@ body {
   background: #dafbe1;
   border-color: #aceebb;
   color: #1a7f37;
+}
+
+/* Sidhuvud med titel + handling */
+.sidhuvud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.sidhuvud h1 {
+  margin: 0;
+}
+
+/* Formulär */
+.formular {
+  max-width: 560px;
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 1.5rem;
+  margin-top: 1rem;
+}
+
+.produktfalt {
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+.produktfalt legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+.produktrad {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.produktrad select,
+.produktrad input {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  font-size: 0.95rem;
+}
+
+.produktrad select {
+  flex: 0 0 40%;
+  background: var(--vit);
+}
+
+.produktrad input {
+  flex: 1;
+  min-width: 0;
+}
+
+.formular__knappar {
+  margin-top: 1rem;
 }
