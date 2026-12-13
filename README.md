@@ -72,7 +72,7 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/05-design/](docs/05-design/) | Skisser/wireframes och länk till klickbar prototyp |
 | [docs/06-teknisk-plan.md](docs/06-teknisk-plan.md) | Domänmodell, arkitektur, API, behörighetsmatris, mätvärden |
 | [docs/ai-logg.md](docs/ai-logg.md) | Hur AI-verktyg använts och vad som ändrades |
-| [docs/board/](docs/board/) | Skärmdumpar/export av GitHub Project-vyerna |
+| [docs/board/](docs/board/) | Skärmdumpar av GitHub Project-vyerna per inlämning ([del-a/](docs/board/del-a/), [del-b/](docs/board/del-b/)) |
 | [docs/sakerhet.md](docs/sakerhet.md) | Säkerhetsgenomgång (curl mot matris + missbruksberättelser), fynd och åtgärder |
 | [docs/reflektion.md](docs/reflektion.md) | Reflektion: designbeslut, vad kundsvaren ändrade, avvägningar, nästa version |
 

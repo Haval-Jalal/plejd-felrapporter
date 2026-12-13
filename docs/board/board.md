@@ -92,26 +92,28 @@ Iterationsindelning: **Del A – v49** rymmer kravarbetet och den klickbara prot
 
 ## Skärmdumpar av Project-vyerna
 
-Fyra vyer enligt kravet, en per rad nedan.
+Kravet är en skärmdump av varje vy **vid varje inlämning**. Därför finns två uppsättningar:
 
-### 1. Board – kolumner per Status
-Backlog / Ready / In progress / In review / Done.
-![Board-vy](board.png)
+- **`del-a/`** – vid Del A (6 dec), innan bygget påbörjades.
+- **`del-b/`** – vid Del B (13 dec), efter bygget, med alla Must i Done.
 
-### 2. Tabell per epic – med Priority, Size, Role och Iteration
-Grupperad per epic; varje epic är expanderbar och visar sina stories som sub-issues med
-status, prioritet, roll, storlek och iteration.
-![Tabell per epic](table.png)
+De fyra vyerna i varje uppsättning:
 
-### 3. Roadmap – tidslinje per Iteration
-Korten placeras som staplar över sin iteration (Iteration start → Iteration end).
-![Roadmap-vy](roadmap.png)
+1. **Board** – kolumner per Status (Backlog / Ready / In progress / In review / Done).
+2. **Tabell per epic** – grupperad per epic, med Priority, Size, Role och Iteration.
+3. **Roadmap** – korten som staplar över sin Iteration.
+4. **Must** – filtret `priority:Must label:story`, de nio Must-stories grupperade per epic.
 
-### 4. Must – bara Must-stories, grupperade per epic
-Filtret `priority:Must label:story` visar de nio stories som löser kundens huvudproblem.
-![Must-vy](must.png)
+### Del A (6 dec)
 
-- [x] `board.png` – Board (per Status: Backlog/Ready/In progress/In review/Done)
-- [x] `table.png` – Tabell per epic (Priority, Size, Role, Iteration)
-- [x] `roadmap.png` – Roadmap (per Iteration)
-- [x] `must.png` – Must-vy (filtrerad `priority:Must label:story`, grupperad per epic)
+![Board-vy – Del A](del-a/board.png)
+![Tabell per epic – Del A](del-a/table.png)
+![Roadmap-vy – Del A](del-a/roadmap.png)
+![Must-vy – Del A](del-a/must.png)
+
+### Del B (13 dec)
+
+![Board-vy – Del B](del-b/board.png)
+![Tabell per epic – Del B](del-b/table.png)
+![Roadmap-vy – Del B](del-b/roadmap.png)
+![Must-vy – Del B](del-b/must.png)
