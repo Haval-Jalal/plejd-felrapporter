@@ -123,6 +123,15 @@ Alla demokonton har lösenordet `Test1234!` (seedas endast för demo).
 De två elektrikerna ligger på **olika företag** – logga in som båda för att se att elektrikern bara ser sitt
 eget företags rapporter.
 
+## Driftsättning
+
+Appen driftsätts på **Render** via Blueprint ([`render.yaml`](render.yaml)): API:t som Docker-tjänst,
+en PostgreSQL-databas och frontend som statisk sajt. EF Core-migreringarna körs vid uppstart.
+
+**Continuous Delivery** sker från **GitHub Actions** ([`.github/workflows/cd.yml`](.github/workflows/cd.yml)):
+när `CI` blivit grön på `main` anropar workflowen Renders deploy-hooks (lagrade som GitHub-secrets), så
+driften alltid speglar senaste testade main.
+
 ## Länkar
 
 - **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8

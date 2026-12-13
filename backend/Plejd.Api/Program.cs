@@ -13,6 +13,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Röj inte servertekniken i svarsheadern (minskar informationsläckage).
 builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
 
+// Lyssna på plattformens tilldelade port i drift (Render m.fl. sätter PORT); lokalt används launch-profilen.
+var port = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(port))
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
 builder.Services.AddPlejdInfrastructure(builder.Configuration);
 
 builder.Services

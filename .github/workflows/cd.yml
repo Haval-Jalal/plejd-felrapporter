@@ -1,0 +1,28 @@
+name: CD
+
+# Kontinuerlig leverans: när CI blivit grön på main triggas en deploy på Render
+# via tjänsternas deploy-hooks. Hook-URL:erna ligger som GitHub-secrets, inte i repot.
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploya API till Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "RENDER_DEPLOY_HOOK_API ej satt – hoppar över."; exit 0; fi
+          curl -fsSL -X POST "$HOOK"
+
+      - name: Deploya frontend till Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_WEB }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "RENDER_DEPLOY_HOOK_WEB ej satt – hoppar över."; exit 0; fi
+          curl -fsSL -X POST "$HOOK"

@@ -1,13 +1,23 @@
-# Render Blueprint – driftsätter API + PostgreSQL (infrastruktur som kod, inga hemligheter i repot).
-# Jwt-nyckeln genereras av Render; databas-anslutningen injiceras från den hanterade databasen.
+# Render Blueprint – driftsätter hela Plejd-lösningen.
+# Deploy sker via GitHub Actions (.github/workflows/cd.yml) efter grön CI,
+# därför autoDeployTrigger: "off" på tjänsterna. Hemligheter (sync:false) anges i dashboarden.
+
+databases:
+  - name: plejd-db
+    plan: free
+    databaseName: plejd
+    user: plejd
+
 services:
+  # Backend-API (byggs från backend/Dockerfile)
   - type: web
     name: plejd-api
     runtime: docker
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
     plan: free
     healthCheckPath: /health
+    autoDeployTrigger: "off"
     envVars:
       - key: Database__Provider
         value: Postgres
@@ -20,10 +30,20 @@ services:
       - key: Jwt__Audience
         value: plejd-felrapporter
       - key: Jwt__Key
-        generateValue: true
+        sync: false            # hemlig – anges i Render-dashboarden (minst 32 tecken)
       - key: Seed__DemoPassword
         value: Test1234!
+      - key: Cors__Origins__0
+        sync: false            # frontendens publika URL – fylls i efter att webben skapats
 
-databases:
-  - name: plejd-db
-    plan: free
+  # Frontend (statisk sajt, byggs med Vite)
+  - type: web
+    name: plejd-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: "off"
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false            # API:ts publika URL – fylls i efter att API:t skapats
