@@ -158,3 +158,66 @@ body {
   color: var(--text-svag);
   line-height: 1.8;
 }
+
+/* Tabell */
+.tabell {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--vit);
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.tabell th,
+.tabell td {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--ram);
+}
+
+.tabell th {
+  background: var(--bg);
+  font-size: 0.85rem;
+  color: var(--text-svag);
+}
+
+.tabell tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Statusbadge */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg);
+  border: 1px solid var(--ram);
+}
+
+.badge--ny {
+  background: #ddf4ff;
+  border-color: #b6e3ff;
+  color: #0969da;
+}
+
+.badge--hanteras {
+  background: #fff8c5;
+  border-color: #eac54f;
+  color: #7d4e00;
+}
+
+.badge--vantarpaelektriker {
+  background: #ffebe9;
+  border-color: #ffc1bc;
+  color: var(--rod);
+}
+
+.badge--avslutad {
+  background: #dafbe1;
+  border-color: #aceebb;
+  color: #1a7f37;
+}

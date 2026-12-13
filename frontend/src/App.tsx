@@ -6,7 +6,7 @@ import { startvagForRoll } from './routes/startvag';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
-import { ElektrikerStart } from './pages/elektriker/ElektrikerStart';
+import { RapportListaPage } from './pages/elektriker/RapportListaPage';
 import { SupportStart } from './pages/support/SupportStart';
 import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
 
@@ -22,7 +22,7 @@ export function App() {
         element={
           <ProtectedRoute roller={['Elektriker']}>
             <Layout>
-              <ElektrikerStart />
+              <RapportListaPage />
             </Layout>
           </ProtectedRoute>
         }
