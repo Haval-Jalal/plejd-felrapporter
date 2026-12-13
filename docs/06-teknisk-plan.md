@@ -164,6 +164,10 @@ sparade återbesök (period) =
 ```
 Elektrikerns flagga (US-2.6) kan sättas inom 7 dagar och drar då bort rapporten från undvikna återbesök.
 
+> **Avgränsning i Del B:** US-2.6 (7-dagarsflaggan) är prioriterad **Could** och byggdes inte. Den
+> implementerade beräkningen räknar därför `Utfall = "Löst på distans"` rakt av, utan `ElektrikerAkteAndaUt`-
+> villkoret. Se README för det faktiska måttet.
+
 **Mätvärde 2 – Återkommande produkter** (US-4.1)
 ```
 återkommande produkter (period) =

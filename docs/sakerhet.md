@@ -2,7 +2,7 @@
 
 Egen säkerhetsgenomgång av Plejd-API:t enligt *curl-metoden*: API:t startas lokalt och sonderas med
 `curl` som olika roller, utan token och med manipulerad token, för att verifiera att behörighetsmatrisen
-och missbruksberättelserna (MB-1–MB-5) faktiskt nekas. Nedan: metod, vad som testades med utfall, samt
+och missbruksberättelserna (MB-1–MB-9) faktiskt nekas. Nedan: metod, vad som testades med utfall, samt
 **vad jag hittade och lagade**.
 
 - **Miljö:** `dotnet run` lokalt (`http://localhost:5091`), SQLite med seedad testdata.
@@ -47,13 +47,30 @@ Varje rad kördes mot det körande API:t. "Utfall" är det observerade svaret.
 | **MB-3** | Förfalska roll i token | annas token med payload ändrad till `role:Support` → `GET /api/stats/products` | 401 | **401** ✅ |
 | **MB-4** | Ogiltig/stulen token | `GET /api/me` med påhittad token | 401 | **401** ✅ |
 | **MB-5** | Neutralt inloggningssvar | fel lösenord vs okänd e-post | samma 401 | **401 / 401** ✅ |
+| **MB-6** | Elektriker fifflar med statistiken | anna `POST /api/reports/1/close` (sätta utfall) | 403 | **403** ✅ |
+| **MB-6** | — även peka ut produkt | anna `PATCH /api/reports/1/product` | 403 | **403** ✅ |
+| **MB-7** | Nå API:t förbi klienten | `GET /api/stats/products` utan token | 401 | **401** ✅ |
 
-MB-3 testades genna att avkoda annas JWT, byta `role` till `Support` i payloaden och koda om utan att signera
+MB-3 testades genom att avkoda annas JWT, byta `role` till `Support` i payloaden och koda om utan att signera
 om — signaturvalideringen fäller token med 401 **innan** behörighet prövas.
 
 MB-5:s lockout (konto låses efter 5 försök) bevisas av integrationstestet `AuthTests`, så att seedkonton inte
 låses under genomgången; här verifierades att svaret är **neutralt** (samma 401 för fel lösenord som för okänd
 e-post), vilket hindrar att angriparen kan räkna ut vilka e-postadresser som finns.
+
+MB-6 bekräftar att bara support får sätta utfall och peka ut produkt – en elektriker kan alltså inte skönmåla
+sin egen statistik (utfall och produkt är rollskyddat, inte något klienten kan styra).
+
+### Strukturella skydd (ej statuskod att curla)
+
+Två missbruksberättelser avvärjs av hur systemet är byggt snarare än av ett svar att prova:
+
+- **MB-8 – Lösenord ur en läckt databas:** det finns ingen klartext eller vändbar kryptering att läsa – bara
+  en PBKDF2-hash med salt (ASP.NET Identity). En läckt hash går inte att vända eller återanvända rakt av.
+  Verifierat genom att inspektera `AspNetUsers` (kolumnen `PasswordHash`, ingen klartext).
+- **MB-9 – Signeringsnyckeln i repot:** nyckeln finns inte i källkoden. Den sätts via user-secrets/miljövariabel,
+  Gitleaks skannar varje PR i CI, och appen vägrar starta utan giltig nyckel (`ValidateOnStart`, minst 32 tecken).
+  Verifierat med `git grep` efter nyckeln (ingen träff) och att `secrets-scan`-jobbet är grönt.
 
 ## Fynd och åtgärder
 

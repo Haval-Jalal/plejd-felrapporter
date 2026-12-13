@@ -59,7 +59,7 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 - **Del A – Förstå kunden** (deadline 6 dec): företaget, kundfrågor, use cases, user stories,
   missbruksberättelser, design/prototyp, teknisk plan, GitHub Project. *Klar.*
 - **Del B – Bygg och leverera** (deadline 13 dec): .NET 10 Web API + EF Core + React, inloggning
-  och roller, tester, CI och driftsatt app. *Pågår.*
+  och roller, tester, CI, Docker och säkerhetsgenomgång. *Byggd; driftsättning och demovideo återstår.*
 
 ## Dokumentation (Del A)
 
@@ -83,15 +83,52 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [backend/](backend/) | ASP.NET Core Web API (.NET 10), EF Core, Identity + JWT | [backend/README.md](backend/README.md) |
 | [frontend/](frontend/) | React 19 + TypeScript (Vite) | [frontend/README.md](frontend/README.md) |
 
+## Kom igång
+
+Tre sätt att köra lösningen. Fullständiga instruktioner finns i [backend/README.md](backend/README.md) och
+[frontend/README.md](frontend/README.md).
+
+**Allt i Docker (API + PostgreSQL):**
+```bash
+cp .env.example .env            # sätt JWT_KEY (minst 32 tecken)
+docker compose up --build       # API på http://localhost:8080
+```
+
+**Backend lokalt (.NET 10):**
+```bash
+cd backend
+dotnet user-secrets --project Plejd.Api set "Jwt:Key" "<egen slumpsträng, minst 32 tecken>"
+dotnet run --project Plejd.Api  # API på http://localhost:5091
+```
+
+**Frontend lokalt (Node 22):**
+```bash
+cd frontend
+npm install
+cp .env.example .env            # VITE_API_BASE_URL mot API:t
+npm run dev                     # app på http://localhost:5173
+```
+
+## Testkonton
+
+Alla demokonton har lösenordet `Test1234!` (seedas endast för demo).
+
+| Roll | E-post |
+|------|--------|
+| Elektriker (Elbolaget AB) | `anna@elbolaget.se` |
+| Elektriker (El & VVS i Väst) | `bjorn@elvvs.se` |
+| Support | `support@plejd.se` |
+| Kvalitet | `kvalitet@plejd.se` |
+
+De två elektrikerna ligger på **olika företag** – logga in som båda för att se att elektrikern bara ser sitt
+eget företags rapporter.
+
 ## Länkar
 
 - **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8
 - **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
-
-## Planerad teknik (Del B)
-
-ASP.NET Core (Identity + roller + JWT), databas via EF Core, troligen React-frontend. Hemligheter hålls
-utanför repot (user-secrets lokalt, miljövariabler/valv i drift).
+- **Driftsatt app:** _(fylls i vid driftsättning)_
+- **Demovideo:** _(fylls i efter inspelning)_
 
 ## Tidslinje
 
