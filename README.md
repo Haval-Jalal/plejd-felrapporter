@@ -72,7 +72,7 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/05-design/](docs/05-design/) | Skisser/wireframes och länk till klickbar prototyp |
 | [docs/06-teknisk-plan.md](docs/06-teknisk-plan.md) | Domänmodell, arkitektur, API, behörighetsmatris, mätvärden |
 | [docs/ai-logg.md](docs/ai-logg.md) | Hur AI-verktyg använts och vad som ändrades |
-| [docs/board/](docs/board/) | Skärmdumpar/export av GitHub Project-vyerna |
+| [docs/board/](docs/board/) | Skärmdumpar av GitHub Project-vyerna per inlämning ([del-a/](docs/board/del-a/), [del-b/](docs/board/del-b/)) |
 | [docs/sakerhet.md](docs/sakerhet.md) | Säkerhetsgenomgång (curl mot matris + missbruksberättelser), fynd och åtgärder |
 | [docs/reflektion.md](docs/reflektion.md) | Reflektion: designbeslut, vad kundsvaren ändrade, avvägningar, nästa version |
 
@@ -137,7 +137,7 @@ driften alltid speglar senaste testade main.
 - **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8
 - **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
 - **Driftsatt app:** https://plejd-web.onrender.com (API: https://plejd-api.onrender.com) · _gratisnivå – första anropet kan ta ~30 sek att vakna_
-- **Demovideo:** _(fylls i efter inspelning)_
+- **Demovideo:** https://drive.google.com/file/d/1Icf6WxZncZ15-qxFgTO9qnhVrRa40HqG/view?usp=sharing (≤5 min – huvudflöde per roll + nekad missbruksberättelse)
 
 ## Tidslinje
 
