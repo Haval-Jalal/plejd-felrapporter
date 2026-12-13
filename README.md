@@ -74,6 +74,7 @@ Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
 | [docs/ai-logg.md](docs/ai-logg.md) | Hur AI-verktyg använts och vad som ändrades |
 | [docs/board/](docs/board/) | Skärmdumpar/export av GitHub Project-vyerna |
 | [docs/sakerhet.md](docs/sakerhet.md) | Säkerhetsgenomgång (curl mot matris + missbruksberättelser), fynd och åtgärder |
+| [docs/reflektion.md](docs/reflektion.md) | Reflektion: designbeslut, vad kundsvaren ändrade, avvägningar, nästa version |
 
 ## Kod (Del B)
 
