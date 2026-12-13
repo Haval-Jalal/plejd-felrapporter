@@ -70,6 +70,13 @@ export interface Rapport {
   skapad: string;
 }
 
+// Speglar SkapaRapportRequest (POST /api/reports). Produkt pekas ut av support (US-3.5), inte här.
+export interface NyRapport {
+  installationId: number;
+  beskrivning: string;
+  slutkundPaverkad: boolean;
+}
+
 export interface RapportProdukt {
   installationProduktId: number;
   modell: string;

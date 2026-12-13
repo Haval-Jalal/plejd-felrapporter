@@ -8,6 +8,7 @@ import { Layout } from './components/Layout';
 import { LoginPage } from './pages/LoginPage';
 import { RapportListaPage } from './pages/elektriker/RapportListaPage';
 import { RegistreraInstallationPage } from './pages/elektriker/RegistreraInstallationPage';
+import { RapporteraFelPage } from './pages/elektriker/RapporteraFelPage';
 import { SupportStart } from './pages/support/SupportStart';
 import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
 
@@ -35,6 +36,17 @@ export function App() {
           <ProtectedRoute roller={['Elektriker']}>
             <Layout>
               <RegistreraInstallationPage />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/elektriker/rapporter/ny"
+        element={
+          <ProtectedRoute roller={['Elektriker']}>
+            <Layout>
+              <RapporteraFelPage />
             </Layout>
           </ProtectedRoute>
         }

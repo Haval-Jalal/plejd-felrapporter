@@ -113,12 +113,36 @@ a.btn--primar {
   font-weight: 600;
 }
 
-.falt input {
+.falt input,
+.falt select,
+.falt textarea {
   width: 100%;
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--ram);
   border-radius: var(--radie);
   font-size: 1rem;
+  font-family: inherit;
+}
+
+.falt select {
+  background: var(--vit);
+}
+
+.falt textarea {
+  resize: vertical;
+}
+
+/* Kryssruta med etikett */
+.kryss {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.kryss input {
+  width: 1rem;
+  height: 1rem;
 }
 
 /* Login */
@@ -245,6 +269,11 @@ a.btn--primar {
 
 .sidhuvud h1 {
   margin: 0;
+}
+
+.sidhuvud__knappar {
+  display: flex;
+  gap: 0.5rem;
 }
 
 /* Formulär */

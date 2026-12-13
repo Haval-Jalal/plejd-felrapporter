@@ -32,9 +32,14 @@ export function RapportListaPage() {
     <section>
       <div className="sidhuvud">
         <h1>Rapporter</h1>
-        <Link to="/elektriker/installationer/ny" className="btn btn--primar">
-          + Ny installation
-        </Link>
+        <div className="sidhuvud__knappar">
+          <Link to="/elektriker/installationer/ny" className="btn btn--sekundar">
+            + Ny installation
+          </Link>
+          <Link to="/elektriker/rapporter/ny" className="btn btn--primar">
+            + Ny rapport
+          </Link>
+        </div>
       </div>
       <p className="status">Hela företagets felrapporter.</p>
 
