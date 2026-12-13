@@ -10,6 +10,9 @@ using Plejd.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Röj inte servertekniken i svarsheadern (minskar informationsläckage).
+builder.WebHost.ConfigureKestrel(o => o.AddServerHeader = false);
+
 builder.Services.AddPlejdInfrastructure(builder.Configuration);
 
 builder.Services
@@ -53,6 +56,13 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .AllowAnyMethod()));
 
 var app = builder.Build();
+
+// Säkerhetsheader på alla svar: hindra MIME-sniffning av svarskroppen.
+app.Use(async (ctx, next) =>
+{
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    await next();
+});
 
 app.UseExceptionHandler();
 
