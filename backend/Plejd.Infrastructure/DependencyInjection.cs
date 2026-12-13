@@ -46,6 +46,7 @@ public static class DependencyInjection
         services.TryAddSingleton(TimeProvider.System);
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IInstallationService, InstallationService>();
+        services.AddScoped<IProduktKatalogService, ProduktKatalogService>();
         services.AddScoped<IFelrapportService, FelrapportService>();
         services.AddScoped<IStatistikService, StatistikService>();
 

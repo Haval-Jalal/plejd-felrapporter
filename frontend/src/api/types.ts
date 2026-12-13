@@ -23,10 +23,30 @@ export interface LoginSvar {
   companyId: number | null;
 }
 
+// Speglar ProduktResponse (GET /api/products) – Plejds produktkatalog.
+export interface Produkt {
+  id: number;
+  modell: string;
+  artikelnummer: string;
+}
+
 export interface InstallationProdukt {
   id: number;
   produktId: number;
   modell: string;
+  firmware: string;
+}
+
+// Speglar SkapaInstallationRequest (POST /api/installations).
+export interface NyInstallation {
+  alias: string;
+  byggnadstyp: string;
+  ungefarligYta: number;
+  produkter: NyInstallationProdukt[];
+}
+
+export interface NyInstallationProdukt {
+  produktId: number;
   firmware: string;
 }
 
