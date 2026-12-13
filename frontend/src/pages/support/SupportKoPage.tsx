@@ -2,6 +2,7 @@
 // Ett statusfilter hjälper support att ta rätt ärende först.
 
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { listaRapporter } from '../../api/rapporter';
 import type { FelStatus, Rapport } from '../../api/types';
 import { ApiError } from '../../api/client';
@@ -18,6 +19,7 @@ const FILTER: { key: Filter; etikett: string }[] = [
 ];
 
 export function SupportKoPage() {
+  const navigate = useNavigate();
   const [rapporter, setRapporter] = useState<Rapport[] | null>(null);
   const [fel, setFel] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('Oppna');
@@ -85,8 +87,21 @@ export function SupportKoPage() {
             </tr>
           </thead>
           <tbody>
-            {synliga.map((r) => (
-              <tr key={r.id}>
+            {synliga.map((r) => {
+              const oppna = () => navigate(`/support/arenden/${r.id}`);
+              return (
+              <tr
+                key={r.id}
+                className="tabell__rad--klickbar"
+                onClick={oppna}
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    oppna();
+                  }
+                }}
+              >
                 <td>{r.id}</td>
                 <td>{r.installationAlias}</td>
                 <td>
@@ -97,7 +112,8 @@ export function SupportKoPage() {
                 <td>{r.slutkundPaverkad ? '⚠ Påverkad' : '–'}</td>
                 <td>{alder(r.skapad)}</td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       )}

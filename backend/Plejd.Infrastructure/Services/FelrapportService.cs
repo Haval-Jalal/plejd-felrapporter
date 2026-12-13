@@ -88,7 +88,7 @@ public class FelrapportService : IFelrapportService
     public async Task<RapportDetalj> HamtaAsync(int rapportId, int? foretagId, CancellationToken ct)
     {
         var rapport = await _db.Felrapporter
-            .Include(r => r.Installation)
+            .Include(r => r.Installation).ThenInclude(i => i.Produkter).ThenInclude(ip => ip.Produkt)
             .Include(r => r.Meddelanden)
             .Include(r => r.Produkter).ThenInclude(rp => rp.InstallationProdukt).ThenInclude(ip => ip.Produkt)
             .FirstOrDefaultAsync(r => r.Id == rapportId && (foretagId == null || r.Installation.ForetagId == foretagId), ct)

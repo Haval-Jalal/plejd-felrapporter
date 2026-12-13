@@ -11,6 +11,7 @@ import { RegistreraInstallationPage } from './pages/elektriker/RegistreraInstall
 import { RapporteraFelPage } from './pages/elektriker/RapporteraFelPage';
 import { RapportDetaljPage } from './pages/elektriker/RapportDetaljPage';
 import { SupportKoPage } from './pages/support/SupportKoPage';
+import { SupportArendePage } from './pages/support/SupportArendePage';
 import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
 
 export function App() {
@@ -70,6 +71,17 @@ export function App() {
           <ProtectedRoute roller={['Support']}>
             <Layout>
               <SupportKoPage />
+            </Layout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/support/arenden/:id"
+        element={
+          <ProtectedRoute roller={['Support']}>
+            <Layout>
+              <SupportArendePage />
             </Layout>
           </ProtectedRoute>
         }

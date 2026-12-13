@@ -44,4 +44,6 @@ public record RapportDetaljResponse(
     DateTime Skapad,
     DateTime? Avslutad,
     IReadOnlyList<RapportProduktResponse> Produkter,
+    // Installationens produkter som support kan peka ut som felande (US-3.5).
+    IReadOnlyList<RapportProduktResponse> InstallationProdukter,
     IReadOnlyList<MeddelandeResponse> Meddelanden);

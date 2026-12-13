@@ -15,13 +15,15 @@ public class ProduktTests : IClassFixture<PlejdWebAppFactory>
     private record InstallationDto(int Id, List<InstProduktDto> Produkter);
     private record RapportDto(int Id);
     private record ProduktRefDto(int InstallationProduktId, string Modell, string Firmware);
-    private record RapportDetaljDto(int Id, string Status, List<ProduktRefDto> Produkter);
+    private record RapportDetaljDto(int Id, string Status, List<ProduktRefDto> Produkter,
+        List<ProduktRefDto> InstallationProdukter);
 
     private static readonly Uri Installations = new("/api/installations", UriKind.Relative);
     private static readonly Uri Reports = new("/api/reports", UriKind.Relative);
 
     private static Uri StatusUri(int id) => new($"/api/reports/{id}/status", UriKind.Relative);
     private static Uri ProductUri(int id) => new($"/api/reports/{id}/product", UriKind.Relative);
+    private static Uri DetaljUri(int id) => new($"/api/reports/{id}", UriKind.Relative);
 
     /// <summary>Skapar en installation med en produkt och en rapport; returnerar rapport-id och installationens produkt-id.</summary>
     private static async Task<(int RapportId, int InstallationProduktId)> SkapaRapportMedProduktAsync(HttpClient client)
@@ -58,6 +60,23 @@ public class ProduktTests : IClassFixture<PlejdWebAppFactory>
         var detalj = await resp.Content.ReadFromJsonAsync<RapportDetaljDto>();
         Assert.Single(detalj!.Produkter);
         Assert.Equal(produktId, detalj.Produkter[0].InstallationProduktId);
+    }
+
+    [Fact]
+    public async Task Detaljen_listar_installationens_produkter_att_peka_ut()
+    {
+        using var factory = new PlejdWebAppFactory();
+        var (id, produktId) = await SkapaRapportMedProduktAsync(await factory.InloggadAsync("anna@elbolaget.se"));
+        var support = await factory.InloggadAsync("support@plejd.se");
+
+        var detalj = await support.GetFromJsonAsync<RapportDetaljDto>(DetaljUri(id));
+
+        // Support kan välja bland installationens produkter (US-3.5) även innan någon pekats ut.
+        Assert.NotNull(detalj);
+        Assert.Contains(detalj!.InstallationProdukter, p => p.InstallationProduktId == produktId);
+        var val = detalj.InstallationProdukter.First(p => p.InstallationProduktId == produktId);
+        Assert.False(string.IsNullOrWhiteSpace(val.Modell));
+        Assert.False(string.IsNullOrWhiteSpace(val.Firmware));
     }
 
     [Fact]
