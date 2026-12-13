@@ -448,6 +448,59 @@ a.btn--primar {
   white-space: pre-wrap;
 }
 
+/* Support-åtgärder */
+.atgard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.atgard .status {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.rad-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 560px;
+  margin-top: 0.5rem;
+}
+
+.rad-form select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  font-size: 0.95rem;
+  background: var(--vit);
+}
+
+.utfall {
+  border: 1px solid var(--ram);
+  border-radius: var(--radie);
+  padding: 0.75rem 1rem;
+  margin: 0 0 0.75rem;
+  max-width: 560px;
+}
+
+.utfall legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 0.4rem;
+}
+
+.utfall .kryss {
+  margin-bottom: 0.4rem;
+}
+
+.avslutaform {
+  max-width: 560px;
+}
+
 .svarsform {
   max-width: 560px;
 }
