@@ -21,6 +21,37 @@ hjälpa till *innan* någon kör ut, mäta **hur många återbesök som sparas**
 | **Support** | Hanterar inkomna rapporter, löser på distans, sätter utfall |
 | **Kvalitet** | Ser statistik: återkommande produkter, sparade återbesök |
 
+## Mätvärden
+
+Två mätvärden visar om lösningen hjälper kunden. Båda beräknas på riktig data i backend och visas i
+kvalitetsvyn (logga in som `kvalitet@plejd.se`). De räknas över **alla företag**.
+
+### 1. Sparade återbesök (US-4.2)
+
+Antal avslutade ärenden med utfallet **"Löst på distans"** – alltså återbesök som undvikits tack vare
+att support kunde hjälpa på distans.
+
+```
+sparade återbesök = antal felrapporter där utfall = "Löst på distans"
+```
+
+- **Källa:** `GET /api/stats/saved-visits` → visas som nyckeltal i kvalitetsvyn.
+- **Avgränsning:** elektrikerns flagga *"åkte ändå ut"* (US-2.6) ingår inte i Del B, så måttet räknar
+  "Löst på distans" rakt av. Flaggan skulle annars dra bort rapporter som ändå krävde ett återbesök.
+
+### 2. Återkommande produkter (US-4.1)
+
+Antal felrapporter per produkt (**modell + firmware**), sorterat fallande, så kvalitetsavdelningen ser
+vilka produkter som oftast återkommer i felrapporterna.
+
+```
+återkommande produkter = antal felrapporter grupperat per (modell + firmware), fallande
+```
+
+- **Källa:** `GET /api/stats/products` → visas som tabell med stapel per rad i kvalitetsvyn.
+- **Datakvalitet:** produkten är den **support pekat ut** (US-3.5), inte elektrikerns gissning, vilket ger
+  renare statistik.
+
 ## Status
 
 Uppgiften görs i två delar. **Ingen kod skrivs i Del A.**
