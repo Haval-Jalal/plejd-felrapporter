@@ -10,7 +10,7 @@ import { RapportListaPage } from './pages/elektriker/RapportListaPage';
 import { RegistreraInstallationPage } from './pages/elektriker/RegistreraInstallationPage';
 import { RapporteraFelPage } from './pages/elektriker/RapporteraFelPage';
 import { RapportDetaljPage } from './pages/elektriker/RapportDetaljPage';
-import { SupportStart } from './pages/support/SupportStart';
+import { SupportKoPage } from './pages/support/SupportKoPage';
 import { KvalitetStart } from './pages/kvalitet/KvalitetStart';
 
 export function App() {
@@ -69,7 +69,7 @@ export function App() {
         element={
           <ProtectedRoute roller={['Support']}>
             <Layout>
-              <SupportStart />
+              <SupportKoPage />
             </Layout>
           </ProtectedRoute>
         }

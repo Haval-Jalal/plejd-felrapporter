@@ -195,6 +195,38 @@ a.btn--primar {
   line-height: 1.8;
 }
 
+/* Statusfilter (chips) */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.chip {
+  border: 1px solid var(--ram);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+  background: var(--vit);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--bg);
+}
+
+.chip--aktiv {
+  background: var(--bla);
+  border-color: var(--bla);
+  color: var(--vit);
+}
+
+.chip--aktiv:hover {
+  background: var(--bla-mork);
+}
+
 /* Tabell */
 .tabell {
   width: 100%;
