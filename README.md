@@ -136,7 +136,7 @@ driften alltid speglar senaste testade main.
 
 - **GitHub Project:** https://github.com/users/Haval-Jalal/projects/8
 - **Klickbar prototyp:** https://claude.ai/artifact/1FhxpKRSAQP8SLGT4v7FJY (källa: [`prototype/index.html`](prototype/index.html))
-- **Driftsatt app:** _(fylls i vid driftsättning)_
+- **Driftsatt app:** https://plejd-web.onrender.com (API: https://plejd-api.onrender.com) · _gratisnivå – första anropet kan ta ~30 sek att vakna_
 - **Demovideo:** _(fylls i efter inspelning)_
 
 ## Tidslinje
